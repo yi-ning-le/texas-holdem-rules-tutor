@@ -4,6 +4,14 @@ import { useCourseStore } from "../store/courseStore";
 import { LanguageSwitcher, useI18n } from "../i18n";
 import { useLocalizedContent } from "../i18n/content";
 
+const statusClasses = {
+  completed: "chapter-status status-completed text-[0.68rem] font-extrabold text-(--gold)",
+  "in-progress": "chapter-status status-in-progress text-[0.68rem] font-extrabold text-[#68a6ff]",
+  locked:
+    "chapter-status status-locked text-[0.68rem] font-extrabold text-[#8295a8] opacity-[0.55]",
+  "not-started": "chapter-status status-not-started text-[0.68rem] font-extrabold text-[#8295a8]",
+} as const;
+
 export function CourseMap() {
   const { t } = useI18n();
   const { allChapterCards } = useLocalizedContent();
@@ -30,24 +38,36 @@ export function CourseMap() {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="map-shell">
-      <header className="map-header">
-        <div className="map-toolbar">
-          <Link className="brand-button map-brand" to="/">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="map-shell min-h-screen pt-[calc(1rem+env(safe-area-inset-top))] pr-[calc(1rem+env(safe-area-inset-right))] pb-[calc(1rem+env(safe-area-inset-bottom))] pl-[calc(1rem+env(safe-area-inset-left))] min-[1000px]:p-8"
+    >
+      <header className="map-header mx-auto mb-5 grid w-[min(100%,74rem)] grid-cols-[1fr_auto] gap-3 [align-items:end] [&>p>strong]:text-[1.5rem] [&>p>strong]:text-(--blue)">
+        <div className="map-toolbar flex items-center justify-between [grid-column:1/-1]">
+          <Link
+            className="map-brand flex min-h-11 w-fit cursor-pointer items-center border-0 bg-transparent px-1 font-extrabold text-white no-underline min-[760px]:block"
+            to="/"
+          >
             {t("brand.name")}
           </Link>
           <LanguageSwitcher />
         </div>
         <div>
           <p className="eyebrow">{t("course.eyebrow")}</p>
-          <h1>
-            <span>{t("course.titleLineOne")}</span>
-            <span>{t("course.titleLineTwo")}</span>
+          <h1 className="mt-1 mb-0 flex flex-wrap [font-family:Georgia,'Noto_Serif_SC',serif] text-[clamp(1.8rem,6vw,3.2rem)]">
+            <span className="whitespace-nowrap">{t("course.titleLineOne")}</span>
+            <span className="whitespace-nowrap">{t("course.titleLineTwo")}</span>
           </h1>
         </div>
-        <p>{t("course.completed", { count: safeCompleted.length })}</p>
+        <p className="m-0 text-[#91a3b5]">
+          {t("course.completed", { count: safeCompleted.length })}
+        </p>
       </header>
-      <section className="chapter-grid" aria-label={t("course.chaptersAria")}>
+      <section
+        className="chapter-grid mx-auto grid w-[min(100%,74rem)] gap-[0.65rem] min-[1000px]:grid-cols-[repeat(2,1fr)]"
+        aria-label={t("course.chaptersAria")}
+      >
         {allChapterCards.map((chapter) => {
           const done = safeCompleted.includes(chapter.id);
           const unlocked = chapter.id <= unlockedThrough;
@@ -72,36 +92,53 @@ export function CourseMap() {
           return (
             <article
               key={chapter.id}
-              className={`chapter-card ${done ? "chapter-done" : ""} ${!unlocked ? "chapter-locked" : ""}`}
+              className={`chapter-card grid min-h-[7.2rem] grid-cols-[auto_1fr_auto] items-center gap-[0.85rem] rounded-[0.9rem] border border-solid p-[0.85rem] [background:linear-gradient(145deg,#101b26,#09121a)] ${done ? "chapter-done border-[#76632d]" : !unlocked ? "chapter-locked border-[#1b2935]" : "border-[#26394b]"}`}
             >
-              <div className="chapter-number">{String(chapter.id).padStart(2, "0")}</div>
+              <div
+                className={`chapter-number text-[#53687c] [font:800_1.1rem_ui-monospace,monospace] ${!unlocked ? "opacity-[0.55]" : ""}`}
+              >
+                {String(chapter.id).padStart(2, "0")}
+              </div>
               <div className="chapter-copy">
-                <span className={`chapter-status status-${statusCode}`}>
+                <span className={statusClasses[statusCode]}>
                   {done ? "✓ " : ""}
                   {status}
                 </span>
-                <h2>{chapter.name}</h2>
-                <p>{t("common.minutes", { count: chapter.minutes })}</p>
-                {chapter.id === 8 && unlocked ? <small>{t("course.guidedNote")}</small> : null}
+                <h2 className="my-[0.15rem] text-[1.1rem]">{chapter.name}</h2>
+                <p className="m-0 text-[0.75rem] text-[#8295a8]">
+                  {t("common.minutes", { count: chapter.minutes })}
+                </p>
+                {chapter.id === 8 && unlocked ? (
+                  <small className="mt-[0.3rem] block text-[0.75rem] text-[#79aefa]">
+                    {t("course.guidedNote")}
+                  </small>
+                ) : null}
               </div>
-              <button type="button" disabled={!unlocked} onClick={() => open(chapter.id)}>
+              <button
+                type="button"
+                className="min-h-11 min-w-17 cursor-pointer rounded-[0.65rem] border border-[#376694] bg-[#11263b] text-white"
+                disabled={!unlocked}
+                onClick={() => open(chapter.id)}
+              >
                 {done ? t("course.review") : inProgress ? t("course.continue") : t("course.start")}
               </button>
             </article>
           );
         })}
       </section>
-      <section className={`graduation-entry ${safeCompleted.length < 8 ? "chapter-locked" : ""}`}>
+      <section
+        className={`graduation-entry mx-auto mt-4 grid w-[min(100%,74rem)] gap-4 rounded-2xl border border-[#6d5a2c] bg-[linear-gradient(145deg,rgba(69,52,17,0.3),#0b121a)] p-4 min-[760px]:grid-cols-[1fr_auto] ${safeCompleted.length < 8 ? "chapter-locked" : ""}`}
+      >
         <div>
-          <p className="eyebrow">{t("course.finishEyebrow")}</p>
-          <h2>{t("course.graduationTitle")}</h2>
-          <p>
+          <p className="eyebrow my-1">{t("course.finishEyebrow")}</p>
+          <h2 className="my-1">{t("course.graduationTitle")}</h2>
+          <p className="my-1">
             {safeCompleted.length < 8 ? t("course.graduationLocked") : t("course.graduationReady")}
           </p>
         </div>
         <button
           type="button"
-          className="button-primary"
+          className="button-primary self-center min-[760px]:w-auto!"
           disabled={safeCompleted.length < 8}
           onClick={() =>
             navigate({ to: graduationCompleted ? "/learning-summary" : "/graduation" })

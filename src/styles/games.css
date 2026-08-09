@@ -115,23 +115,6 @@
 .game-next {
   flex: 0 0 auto;
 }
-.graduation-entry {
-  width: min(100%, 74rem);
-  margin: 1rem auto 0;
-  padding: 1rem;
-  display: grid;
-  gap: 1rem;
-  border: 1px solid #6d5a2c;
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(69, 52, 17, 0.3), #0b121a);
-}
-.graduation-entry h2,
-.graduation-entry p {
-  margin: 0.25rem 0;
-}
-.graduation-entry > .button-primary {
-  align-self: center;
-}
 .learning-summary-shell {
   align-items: start;
 }

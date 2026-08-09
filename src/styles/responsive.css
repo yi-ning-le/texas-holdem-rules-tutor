@@ -89,12 +89,6 @@
   .game-facts {
     top: 65%;
   }
-  .graduation-entry {
-    grid-template-columns: 1fr auto;
-  }
-  .graduation-entry > .button-primary {
-    width: auto;
-  }
   .learning-actions {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -139,12 +133,6 @@
   }
   .game-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .chapter-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .map-shell {
-    padding: 2rem;
   }
   .summary-actions {
     grid-template-columns: auto 1fr;
