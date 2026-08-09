@@ -27,7 +27,7 @@ export function HoleCardsView({ exercise }: { exercise: SpecialExercise }) {
       <div className="poker-table scene-one-table">
         <div className="seat seat-top">
           <span>{t("common.playerA")}</span>
-          <div className="back-row">
+          <div className="back-row flex justify-center gap-1 [&>.card-back]:grid [&>.card-back]:w-[clamp(2.75rem,10vw,3.6rem)] [&>.card-back]:place-items-center [&>.card-back]:rounded-[0.4rem] [&>.card-back]:border-2 [&>.card-back]:border-[#dbe4ec] [&>.card-back]:text-[rgba(255,255,255,0.7)] [&>.card-back]:[aspect-ratio:0.7] [&>.card-back]:[background:repeating-linear-gradient(45deg,#163d73,#163d73_5px,#0d2b55_5px,#0d2b55_10px)] [&>button.card-back]:cursor-pointer">
             {[1, 2].map((id) => (
               <button
                 key={id}
@@ -59,7 +59,9 @@ export function HoleCardsView({ exercise }: { exercise: SpecialExercise }) {
           <span>{t("table.heroStack", { stack: 500 })}</span>
           <CardRow cards={cards} selected={selected} locked={correct} onSelect={select} />
           {selected.length === 2 ? (
-            <b className="card-count">{t("lesson.holeCardsCount")} ✓</b>
+            <b className="card-count text-[0.78rem] text-(--gold)">
+              {t("lesson.holeCardsCount")} ✓
+            </b>
           ) : null}
         </div>
       </div>

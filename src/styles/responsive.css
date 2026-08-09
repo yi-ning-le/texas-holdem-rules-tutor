@@ -41,9 +41,6 @@
   .control-button {
     padding-inline: 0.65rem;
   }
-  .playing-card {
-    width: clamp(3.7rem, 8vw, 6.1rem);
-  }
   .poker-table {
     min-height: 34rem;
   }
@@ -65,9 +62,6 @@
   .poker-table {
     min-height: calc(100vh - 7.5rem);
     border-width: 18px;
-  }
-  .playing-card {
-    width: clamp(4rem, 6vw, 6.5rem);
   }
   .scene-one-table .board-zone {
     top: 42%;

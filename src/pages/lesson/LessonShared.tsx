@@ -25,7 +25,7 @@ export function CardRow({
   onSelect,
 }: CardRowProps) {
   return (
-    <div className="card-row">
+    <div className="card-row flex justify-center gap-[clamp(0.22rem,1.2vw,0.75rem)]">
       {cards.map((item, index) => (
         <PlayingCard
           key={item.id}

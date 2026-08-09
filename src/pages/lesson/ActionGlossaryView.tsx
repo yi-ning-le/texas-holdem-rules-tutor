@@ -35,7 +35,10 @@ export function ActionGlossaryView({ exercise }: { exercise: SpecialExercise }) 
           <span className="rounded-full border border-(--blue) bg-[rgba(4,12,18,0.86)] px-[0.65rem] py-[0.22rem] text-[0.72rem] font-bold text-white">
             {t("common.opponent")}
           </span>
-          <div className="back-row" aria-label={t("table.hiddenCards")}>
+          <div
+            className="back-row flex justify-center gap-1 [&>.card-back]:grid [&>.card-back]:w-[clamp(2.75rem,10vw,3.6rem)] [&>.card-back]:place-items-center [&>.card-back]:rounded-[0.4rem] [&>.card-back]:border-2 [&>.card-back]:border-[#dbe4ec] [&>.card-back]:text-[rgba(255,255,255,0.7)] [&>.card-back]:[aspect-ratio:0.7] [&>.card-back]:[background:repeating-linear-gradient(45deg,#163d73,#163d73_5px,#0d2b55_5px,#0d2b55_10px)] [&>button.card-back]:cursor-pointer"
+            aria-label={t("table.hiddenCards")}
+          >
             <span className="card-back w-[clamp(2.25rem,8vw,3rem)]!">♠</span>
             <span className="card-back w-[clamp(2.25rem,8vw,3rem)]!">♠</span>
           </div>

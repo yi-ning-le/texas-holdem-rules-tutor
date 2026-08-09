@@ -24,7 +24,7 @@ function CardRow({
   highlighted?: readonly string[];
 }) {
   return (
-    <div className="card-row">
+    <div className="card-row flex justify-center gap-[clamp(0.22rem,1.2vw,0.75rem)]">
       {cards.map((item, index) => (
         <PlayingCard
           key={item.id}
@@ -69,7 +69,10 @@ export function GameTable({
             highlighted={winner === "opponent" ? highlightedBest : []}
           />
         ) : (
-          <div className="back-row" aria-label={t("table.hiddenCards")}>
+          <div
+            className="back-row flex justify-center gap-1 [&>.card-back]:grid [&>.card-back]:w-[clamp(2.75rem,10vw,3.6rem)] [&>.card-back]:place-items-center [&>.card-back]:rounded-[0.4rem] [&>.card-back]:border-2 [&>.card-back]:border-[#dbe4ec] [&>.card-back]:text-[rgba(255,255,255,0.7)] [&>.card-back]:[aspect-ratio:0.7] [&>.card-back]:[background:repeating-linear-gradient(45deg,#163d73,#163d73_5px,#0d2b55_5px,#0d2b55_10px)] [&>button.card-back]:cursor-pointer"
+            aria-label={t("table.hiddenCards")}
+          >
             <span className="card-back">♠</span>
             <span className="card-back">♠</span>
           </div>

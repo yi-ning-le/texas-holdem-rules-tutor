@@ -156,25 +156,6 @@
   box-shadow: 0 0 20px rgba(56, 132, 255, 0.35);
 }
 
-.back-row {
-  display: flex;
-  justify-content: center;
-  gap: 0.25rem;
-}
-.card-back {
-  width: clamp(2.75rem, 10vw, 3.6rem);
-  aspect-ratio: 0.7;
-  display: grid;
-  place-items: center;
-  border: 2px solid #dbe4ec;
-  border-radius: 0.4rem;
-  background: repeating-linear-gradient(45deg, #163d73, #163d73 5px, #0d2b55 5px, #0d2b55 10px);
-  color: rgba(255, 255, 255, 0.7);
-}
-button.card-back {
-  cursor: pointer;
-}
-
 .board-zone {
   top: 36%;
   left: 50%;
@@ -190,63 +171,6 @@ button.card-back {
   border-radius: 0.8rem;
   color: #8bb3a5;
 }
-.card-row {
-  display: flex;
-  justify-content: center;
-  gap: clamp(0.22rem, 1.2vw, 0.75rem);
-}
-
-.playing-card {
-  position: relative;
-  container-type: inline-size;
-  width: clamp(3.15rem, 15vw, 6rem);
-  aspect-ratio: 0.7;
-  flex: 0 1 auto;
-  overflow: hidden;
-  border: 2px solid #e4e6e5;
-  border-radius: clamp(0.35rem, 1.2vw, 0.65rem);
-  background: linear-gradient(145deg, #fff, #e8e8e4);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.34);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    border-color 180ms ease;
-}
-button.playing-card:not(:disabled) {
-  cursor: pointer;
-}
-button.playing-card:hover:not(:disabled) {
-  transform: translateY(-0.3rem);
-}
-.card-corner {
-  position: absolute;
-  top: 0.25rem;
-  left: 0.3rem;
-  display: grid;
-  justify-items: center;
-  font:
-    800 clamp(0.7rem, 22cqw, 1.25rem)/0.95 Georgia,
-    serif;
-}
-.card-suit {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  font-size: clamp(1.45rem, 55cqw, 3.25rem);
-  line-height: 1;
-}
-.card-selected {
-  transform: translateY(-0.45rem);
-  border-color: var(--gold);
-  box-shadow:
-    0 0 0 3px var(--blue),
-    0 0 20px rgba(242, 206, 100, 0.65);
-}
-.card-count {
-  color: var(--gold);
-  font-size: 0.78rem;
-}
-
 .pot-chip {
   left: 50%;
   top: 60%;
