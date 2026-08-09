@@ -1,7 +1,4 @@
 @media (min-width: 760px) {
-  .button-secondary {
-    width: auto;
-  }
   .lesson-header {
     min-height: 4.5rem;
     grid-template-columns: auto 1fr auto auto;

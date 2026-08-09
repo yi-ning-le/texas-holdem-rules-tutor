@@ -100,7 +100,7 @@ export function LearningSummary() {
                   </span>
                   <button
                     type="button"
-                    className="button-secondary review-action min-h-11! w-auto! flex-none px-3! py-2! leading-[1.2] whitespace-nowrap"
+                    className="button-secondary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-(--line) bg-[#101923] px-5 py-3 font-bold! text-[#dce7f4] no-underline transition min-[760px]:w-auto! [&:hover:not(:disabled)]:border-[#5c9bff] [&:hover:not(:disabled)]:bg-[#16283b] [&:hover:not(:disabled)]:text-white [&:hover:not(:disabled)]:[box-shadow:0_8px_20px_rgba(56,132,255,0.2)] [&:hover:not(:disabled)]:[transform:translateY(-1px)] [&:active:not(:disabled)]:[box-shadow:0_3px_8px_rgba(56,132,255,0.18)] [&:active:not(:disabled)]:[transform:translateY(1px)] review-action min-h-11! w-auto! flex-none px-3! py-2! leading-[1.2] whitespace-nowrap"
                     onClick={() => review(topic)}
                   >
                     {t("learning.review")}
@@ -117,7 +117,7 @@ export function LearningSummary() {
         <div className="summary-actions learning-actions grid grid-cols-1 gap-3 min-[760px]:grid-cols-[repeat(3,1fr)]">
           <button
             type="button"
-            className="button-secondary"
+            className="button-secondary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-(--line) bg-[#101923] px-5 py-3 font-bold! text-[#dce7f4] no-underline transition min-[760px]:w-auto! [&:hover:not(:disabled)]:border-[#5c9bff] [&:hover:not(:disabled)]:bg-[#16283b] [&:hover:not(:disabled)]:text-white [&:hover:not(:disabled)]:[box-shadow:0_8px_20px_rgba(56,132,255,0.2)] [&:hover:not(:disabled)]:[transform:translateY(-1px)] [&:active:not(:disabled)]:[box-shadow:0_3px_8px_rgba(56,132,255,0.18)] [&:active:not(:disabled)]:[transform:translateY(1px)]"
             onClick={() => {
               restartGraduation();
               navigate({ to: "/graduation" });
@@ -125,12 +125,15 @@ export function LearningSummary() {
           >
             {t("learning.replay")}
           </button>
-          <Link className="button-secondary" to="/course">
+          <Link
+            className="button-secondary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-(--line) bg-[#101923] px-5 py-3 font-bold! text-[#dce7f4] no-underline transition min-[760px]:w-auto! [&:hover:not(:disabled)]:border-[#5c9bff] [&:hover:not(:disabled)]:bg-[#16283b] [&:hover:not(:disabled)]:text-white [&:hover:not(:disabled)]:[box-shadow:0_8px_20px_rgba(56,132,255,0.2)] [&:hover:not(:disabled)]:[transform:translateY(-1px)] [&:active:not(:disabled)]:[box-shadow:0_3px_8px_rgba(56,132,255,0.18)] [&:active:not(:disabled)]:[transform:translateY(1px)]"
+            to="/course"
+          >
             {t("nav.backToCourse")}
           </Link>
           <button
             type="button"
-            className="button-danger"
+            className="button-danger flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#7c3737] bg-[#321515] px-5 py-3 font-bold! text-[#ffb2b2] no-underline transition"
             onClick={() => {
               if (window.confirm(t("learning.restartConfirm"))) {
                 resetProgress();

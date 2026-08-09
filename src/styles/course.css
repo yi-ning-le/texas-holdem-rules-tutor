@@ -21,17 +21,6 @@
 .submit-answer {
   width: 100%;
 }
-.button-secondary:hover:not(:disabled) {
-  border-color: #5c9bff;
-  background: #16283b;
-  color: white;
-  box-shadow: 0 8px 20px rgba(56, 132, 255, 0.2);
-  transform: translateY(-1px);
-}
 .submit-answer:hover:not(:disabled) {
   transform: translateY(-2px);
-}
-.button-secondary:active:not(:disabled) {
-  box-shadow: 0 3px 8px rgba(56, 132, 255, 0.18);
-  transform: translateY(1px);
 }

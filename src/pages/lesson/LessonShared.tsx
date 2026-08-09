@@ -102,7 +102,7 @@ export function CoachPanel({ exercise, children }: { exercise: Exercise; childre
       <FeedbackBox />
       <button
         type="button"
-        className="button-primary lesson-next"
+        className="button-primary flex min-h-12 w-full items-center justify-center gap-3 rounded-xl px-5 py-3 font-bold! text-white no-underline [background:linear-gradient(135deg,#1769e9,#3987ff)] [box-shadow:0_10px_28px_rgba(23,105,233,0.25)] transition [&:hover:not(:disabled)]:brightness-[1.12] [&:hover:not(:disabled)]:[transform:translateY(-1px)] lesson-next"
         disabled={!correct}
         onClick={() => {
           const last = step === chapter.exercises.length - 1;

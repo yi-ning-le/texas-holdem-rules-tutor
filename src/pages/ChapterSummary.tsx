@@ -49,12 +49,15 @@ export function ChapterSummary({ chapterId }: { chapterId: number }) {
           </span>
         </div>
         <div className="summary-actions grid gap-3 min-[1000px]:grid-cols-[auto_1fr]">
-          <Link className="button-secondary" to="/course">
+          <Link
+            className="button-secondary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-(--line) bg-[#101923] px-5 py-3 font-bold! text-[#dce7f4] no-underline transition min-[760px]:w-auto! [&:hover:not(:disabled)]:border-[#5c9bff] [&:hover:not(:disabled)]:bg-[#16283b] [&:hover:not(:disabled)]:text-white [&:hover:not(:disabled)]:[box-shadow:0_8px_20px_rgba(56,132,255,0.2)] [&:hover:not(:disabled)]:[transform:translateY(-1px)] [&:active:not(:disabled)]:[box-shadow:0_3px_8px_rgba(56,132,255,0.18)] [&:active:not(:disabled)]:[transform:translateY(1px)]"
+            to="/course"
+          >
             {t("nav.backToCourse")}
           </Link>
           <button
             type="button"
-            className="button-primary"
+            className="button-primary flex min-h-12 w-full items-center justify-center gap-3 rounded-xl px-5 py-3 font-bold! text-white no-underline [background:linear-gradient(135deg,#1769e9,#3987ff)] [box-shadow:0_10px_28px_rgba(23,105,233,0.25)] transition [&:hover:not(:disabled)]:brightness-[1.12] [&:hover:not(:disabled)]:[transform:translateY(-1px)]"
             onClick={() => {
               if (chapterId === 8) navigate({ to: "/graduation" });
               else if (chapterId === 7) navigate({ to: "/guided" });

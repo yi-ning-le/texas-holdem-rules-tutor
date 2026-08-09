@@ -138,7 +138,7 @@ export function CourseMap() {
         </div>
         <button
           type="button"
-          className="button-primary self-center min-[760px]:w-auto!"
+          className="button-primary flex min-h-12 w-full items-center justify-center gap-3 rounded-xl px-5 py-3 font-bold! text-white no-underline [background:linear-gradient(135deg,#1769e9,#3987ff)] [box-shadow:0_10px_28px_rgba(23,105,233,0.25)] transition [&:hover:not(:disabled)]:brightness-[1.12] [&:hover:not(:disabled)]:[transform:translateY(-1px)] self-center min-[760px]:w-auto!"
           disabled={safeCompleted.length < 8}
           onClick={() =>
             navigate({ to: graduationCompleted ? "/learning-summary" : "/graduation" })

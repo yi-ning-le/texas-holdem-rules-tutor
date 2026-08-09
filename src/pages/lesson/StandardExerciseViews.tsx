@@ -240,7 +240,7 @@ export function CardSelectView({ exercise }: { exercise: CardSelectExercise }) {
         <p className="selection-count">{t("lesson.selectedCount", { count: selected.length })}</p>
         <button
           type="button"
-          className="button-secondary submit-answer"
+          className="button-secondary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-(--line) bg-[#101923] px-5 py-3 font-bold! text-[#dce7f4] no-underline transition min-[760px]:w-auto! [&:hover:not(:disabled)]:border-[#5c9bff] [&:hover:not(:disabled)]:bg-[#16283b] [&:hover:not(:disabled)]:text-white [&:hover:not(:disabled)]:[box-shadow:0_8px_20px_rgba(56,132,255,0.2)] [&:hover:not(:disabled)]:[transform:translateY(-1px)] [&:active:not(:disabled)]:[box-shadow:0_3px_8px_rgba(56,132,255,0.18)] [&:active:not(:disabled)]:[transform:translateY(1px)] submit-answer"
           disabled={selected.length !== 5 || correct}
           onClick={submit}
         >
@@ -300,7 +300,7 @@ export function SequenceView({ exercise }: { exercise: SequenceExercise }) {
         </div>
         <button
           type="button"
-          className="button-secondary submit-answer"
+          className="button-secondary flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-(--line) bg-[#101923] px-5 py-3 font-bold! text-[#dce7f4] no-underline transition min-[760px]:w-auto! [&:hover:not(:disabled)]:border-[#5c9bff] [&:hover:not(:disabled)]:bg-[#16283b] [&:hover:not(:disabled)]:text-white [&:hover:not(:disabled)]:[box-shadow:0_8px_20px_rgba(56,132,255,0.2)] [&:hover:not(:disabled)]:[transform:translateY(-1px)] [&:active:not(:disabled)]:[box-shadow:0_3px_8px_rgba(56,132,255,0.18)] [&:active:not(:disabled)]:[transform:translateY(1px)] submit-answer"
           disabled={sequence.length !== exercise.answer.length || correct}
           onClick={submit}
         >
