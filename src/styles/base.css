@@ -52,14 +52,6 @@ button:disabled {
   opacity: 0.45;
 }
 
-.action-buttons button[aria-pressed="true"],
-.answer-grid button[aria-pressed="true"] {
-  border-color: var(--gold);
-  background: #17365a;
-  box-shadow: 0 0 0 2px rgba(242, 206, 100, 0.35);
-}
-.action-buttons button[aria-pressed="true"]:disabled,
-.answer-grid button[aria-pressed="true"]:disabled,
 .sequence-options button[aria-pressed="true"]:disabled,
 .position-choice[aria-pressed="true"]:disabled,
 .playing-card.card-selected:disabled {

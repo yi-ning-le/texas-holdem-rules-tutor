@@ -78,7 +78,4 @@
   .scene-one-table .pot-chip {
     top: 62%;
   }
-  .action-buttons {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }

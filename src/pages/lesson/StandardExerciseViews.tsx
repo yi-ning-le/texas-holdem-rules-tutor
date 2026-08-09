@@ -146,7 +146,7 @@ export function ChoiceView({ exercise }: { exercise: ChoiceExercise }) {
         {positionChoice ? (
           <p className="selection-count">{t("lesson.positionAnswerHint")}</p>
         ) : (
-          <div className="answer-grid grid grid-cols-3 gap-[0.45rem]">
+          <div className="answer-grid grid grid-cols-3 gap-[0.45rem] [&>button]:min-h-[3.65rem] [&>button]:cursor-pointer! [&>button]:rounded-[0.7rem] [&>button]:border [&>button]:border-[#31577e] [&>button]:[background:linear-gradient(#14273c,#0e1e30)] [&>button]:text-white [&>button:hover:not(:disabled)]:border-[#6da7ff] [&>button:hover:not(:disabled)]:[background:#17365a] [&>button[aria-pressed=true]]:border-(--gold) [&>button[aria-pressed=true]]:[background:#17365a] [&>button[aria-pressed=true]]:[box-shadow:0_0_0_2px_rgba(242,206,100,0.35)] [&>button[aria-pressed=true]:hover:not(:disabled)]:border-[#6da7ff] [&>button[aria-pressed=true]:disabled]:opacity-100!">
             {exercise.options.map((option) => (
               <button
                 key={option.id}

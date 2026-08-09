@@ -59,7 +59,7 @@ export function ShowdownView({ exercise }: { exercise: SpecialExercise }) {
         </div>
       </div>
       <CoachPanel exercise={exercise}>
-        <div className="answer-grid grid grid-cols-3 gap-[0.45rem]">
+        <div className="answer-grid grid grid-cols-3 gap-[0.45rem] [&>button]:min-h-[3.65rem] [&>button]:cursor-pointer! [&>button]:rounded-[0.7rem] [&>button]:border [&>button]:border-[#31577e] [&>button]:[background:linear-gradient(#14273c,#0e1e30)] [&>button]:text-white [&>button:hover:not(:disabled)]:border-[#6da7ff] [&>button:hover:not(:disabled)]:[background:#17365a] [&>button[aria-pressed=true]]:border-(--gold) [&>button[aria-pressed=true]]:[background:#17365a] [&>button[aria-pressed=true]]:[box-shadow:0_0_0_2px_rgba(242,206,100,0.35)] [&>button[aria-pressed=true]:hover:not(:disabled)]:border-[#6da7ff] [&>button[aria-pressed=true]:disabled]:opacity-100!">
           {["A", "B", "tie"].map((id) => (
             <button
               key={id}
@@ -196,7 +196,7 @@ export function CallActionView({ exercise }: { exercise: SpecialExercise }) {
             <strong className="block text-base text-white">500</strong>
           </span>
         </div>
-        <div className="action-buttons lesson-action-buttons static! inset-auto! w-full! grid-cols-[repeat(2,minmax(0,1fr))]! [transform:none]!">
+        <div className="action-buttons lesson-action-buttons static! inset-auto! grid w-full! grid-cols-[repeat(2,minmax(0,1fr))]! gap-2 [transform:none]! [&>button]:min-h-[3.65rem] [&>button]:cursor-pointer! [&>button]:rounded-[0.7rem] [&>button]:border [&>button]:border-[#31577e] [&>button]:[background:linear-gradient(#14273c,#0e1e30)] [&>button]:text-white [&>button>span]:mt-[0.15rem] [&>button>span]:block [&>button>span]:text-[0.7rem] [&>button>span]:text-[#91a4b7] [&>button>strong]:block [&>button:hover:not(:disabled)]:border-[#6da7ff] [&>button:hover:not(:disabled)]:[background:#17365a] [&>button[aria-pressed=true]]:border-(--gold) [&>button[aria-pressed=true]]:[background:#17365a] [&>button[aria-pressed=true]]:[box-shadow:0_0_0_2px_rgba(242,206,100,0.35)] [&>button[aria-pressed=true]:hover:not(:disabled)]:border-[#6da7ff] [&>button[aria-pressed=true]:disabled]:opacity-100!">
           {(
             [
               ["fold", "Fold", t("lesson.action.foldShort")],

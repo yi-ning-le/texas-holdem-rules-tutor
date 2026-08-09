@@ -288,34 +288,3 @@ button.playing-card:hover:not(:disabled) {
   color: #d8e5df;
   font-size: 0.72rem;
 }
-.action-buttons {
-  left: 4%;
-  right: 4%;
-  bottom: 5%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-}
-.action-buttons button,
-.answer-grid button {
-  min-height: 3.65rem;
-  border: 1px solid #31577e;
-  border-radius: 0.7rem;
-  background: linear-gradient(#14273c, #0e1e30);
-  color: white;
-  cursor: pointer;
-}
-.action-buttons button:hover:not(:disabled),
-.answer-grid button:hover:not(:disabled) {
-  border-color: #6da7ff;
-  background: #17365a;
-}
-.action-buttons strong,
-.action-buttons span {
-  display: block;
-}
-.action-buttons span {
-  color: #91a4b7;
-  font-size: 0.7rem;
-  margin-top: 0.15rem;
-}
