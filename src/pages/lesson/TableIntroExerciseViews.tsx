@@ -223,21 +223,24 @@ export function HandGroupsView({ exercise }: { exercise: SpecialExercise }) {
   };
   return (
     <>
-      <div className="poker-table hand-groups-table" aria-live="polite">
-        <header className="hand-group-heading">
+      <div
+        className="poker-table hand-groups-table flex min-h-0! flex-col justify-center gap-3 px-8 py-10 min-[760px]:min-h-[34rem]! min-[760px]:p-8 min-[1000px]:min-h-[calc(100vh-7.5rem)]! [&>*]:relative! [&>*]:z-[1]"
+        aria-live="polite"
+      >
+        <header className="hand-group-heading flex items-baseline justify-between gap-3 px-1">
           <strong>{activeGroup.label}</strong>
-          <span>
+          <span className="text-[0.72rem] font-extrabold text-(--gold)">
             {t("lesson.handGroups.order", {
               first: activeGroup.hands[0]!.rank,
               last: activeGroup.hands.at(-1)!.rank,
             })}
           </span>
         </header>
-        <div className="hand-list">
+        <div className="hand-list grid grid-cols-1 gap-2 min-[760px]:grid-cols-[repeat(2,minmax(0,1fr))] min-[760px]:gap-3">
           {activeGroup.hands.map((hand) => (
             <article
               key={hand.name}
-              className="hand-example"
+              className="hand-example grid min-w-0 gap-[0.45rem] rounded-[0.7rem] border border-[rgba(98,160,255,0.4)] bg-[rgba(4,20,26,0.52)] p-[0.6rem] [&_.playing-card]:w-[clamp(2.15rem,10.8vw,2.65rem)]! [&_.playing-card]:border-[1px]! min-[760px]:[&_.playing-card]:w-[clamp(2.45rem,5vw,3.25rem)]!"
               aria-label={t("lesson.handGroups.handAria", {
                 rank: hand.rank,
                 name: hand.name,
@@ -247,12 +250,14 @@ export function HandGroupsView({ exercise }: { exercise: SpecialExercise }) {
                 rule: hand.rule,
               })}
             >
-              <div className="hand-example-copy">
-                <strong>
-                  <span>{hand.rank}</span>
+              <div className="hand-example-copy flex items-baseline justify-between gap-2">
+                <strong className="flex items-center gap-[0.4rem] text-[0.82rem] text-[#eef3f7]">
+                  <span className="grid size-[1.35rem] place-items-center rounded-full bg-(--gold) text-[0.68rem] text-[#17202a]">
+                    {hand.rank}
+                  </span>
                   {hand.name}
                 </strong>
-                <small>{hand.rule}</small>
+                <small className="text-[0.68rem] text-[#8fa3b5]">{hand.rule}</small>
               </div>
               <CardRow cards={hand.cards} />
             </article>
@@ -260,7 +265,10 @@ export function HandGroupsView({ exercise }: { exercise: SpecialExercise }) {
         </div>
       </div>
       <CoachPanel exercise={exercise}>
-        <div className="group-buttons" aria-label={t("lesson.handGroups.aria")}>
+        <div
+          className="group-buttons grid grid-cols-[repeat(3,1fr)] gap-[0.4rem]"
+          aria-label={t("lesson.handGroups.aria")}
+        >
           {handGroups.map((group, index) => {
             const viewed = viewedGroups.includes(String(index));
             return (
@@ -270,6 +278,7 @@ export function HandGroupsView({ exercise }: { exercise: SpecialExercise }) {
                 aria-label={`${group.label}${viewed ? t("lesson.handGroups.viewedSuffix") : ""}`}
                 aria-pressed={activeIndex === index}
                 data-viewed={viewed}
+                className="relative min-h-11 min-w-17 cursor-pointer rounded-[0.65rem] border border-[#376694] bg-[#11263b] px-1 text-[0.875rem]! whitespace-nowrap text-white after:absolute after:top-[0.2rem] after:right-1 after:text-[0.65rem] after:leading-none after:text-[#718397] after:content-['✓'] aria-pressed:border-(--gold) aria-pressed:text-(--gold) data-[viewed=true]:after:text-(--gold)"
                 onClick={() => view(String(index), index)}
               >
                 {group.label}

@@ -10,11 +10,11 @@ import { useI18n } from "../../i18n";
 import { CardRow, CoachPanel, DealTable } from "./LessonShared";
 
 const positionClasses: Record<string, string> = {
-  button: "position-button",
-  sb: "position-sb",
-  bb: "position-bb",
-  "left-bb": "position-left",
-  "left-button": "position-sb",
+  button: "position-button top-[10%] left-1/2 border-(--gold) [transform:translateX(-50%)]",
+  sb: "position-sb right-[5%] bottom-[36%]",
+  bb: "position-bb bottom-[7%] left-1/2 [transform:translateX(-50%)] [&_.action-marker]:top-auto [&_.action-marker]:bottom-[calc(100%+0.35rem)]",
+  "left-bb": "position-left bottom-[36%] left-[5%]",
+  "left-button": "position-sb right-[5%] bottom-[36%]",
 };
 
 function PositionTable({
@@ -35,7 +35,7 @@ function PositionTable({
         <button
           key={option.id}
           type="button"
-          className={`position-seat position-choice ${positionClasses[option.id]}`}
+          className={`position-seat position-choice min-h-11 max-w-32 cursor-pointer rounded-full border border-(--blue) bg-[#08141d] px-[0.7rem] py-2 font-extrabold! text-white aria-pressed:border-(--gold) aria-pressed:bg-[#17365a] has-[.action-marker]:[box-shadow:0_0_0_4px_rgba(242,206,100,0.5)] ${positionClasses[option.id]}`}
           aria-label={option.label}
           aria-pressed={selected === option.id}
           disabled={correct}
@@ -43,7 +43,10 @@ function PositionTable({
         >
           {option.label}
           {correct && selected === option.id ? (
-            <span className="action-marker" role="status">
+            <span
+              className="action-marker absolute top-[calc(100%+0.35rem)] left-1/2 w-max rounded-full border border-(--gold) bg-[#101923] px-2 py-[0.22rem] text-[0.68rem] text-(--gold) [animation:action-marker-move_700ms_ease_both] [transform:translateX(-50%)]"
+              role="status"
+            >
               {exercise.id === "6-1"
                 ? t("lesson.position.sbCorrect")
                 : t("lesson.position.currentAction")}
@@ -52,11 +55,15 @@ function PositionTable({
         </button>
       ))}
       {exercise.id === "6-2" ? (
-        <span className="position-seat position-bb position-reference">
+        <span
+          className={`position-seat position-reference min-h-11 rounded-full border border-(--blue) bg-[#08141d] px-[0.7rem] py-2 font-extrabold text-[#aab9c8] ${positionClasses.bb}`}
+        >
           {t("lesson.position.bbReference")}
         </span>
       ) : null}
-      <p>{t("lesson.position.instruction")}</p>
+      <p className="top-[48%] left-1/2 w-[80%] text-center text-[#a9becc] [transform:translate(-50%,-50%)]">
+        {t("lesson.position.instruction")}
+      </p>
     </div>
   );
 }
@@ -101,25 +108,31 @@ export function ChoiceView({ exercise }: { exercise: ChoiceExercise }) {
         />
       ) : exercise.id === "6-4" ? (
         <div className="poker-table position-table position-round-table">
-          <p>{t("lesson.position.roundEnd")}</p>
+          <p className="top-[48%] left-1/2 w-[80%] text-center text-(--gold) [transform:translate(-50%,-50%)]">
+            {t("lesson.position.roundEnd")}
+          </p>
         </div>
       ) : exercise.handExamples ? (
         <div
-          className="poker-table hand-groups-table question-hands-table"
+          className="poker-table hand-groups-table question-hands-table flex min-h-0! flex-col justify-center gap-3 px-8 py-10 min-[760px]:min-h-[34rem]! min-[760px]:p-8 min-[1000px]:min-h-[calc(100vh-7.5rem)]! [&>*]:relative! [&>*]:z-[1]"
           aria-label={t("lesson.handQuestionAria")}
         >
-          <div className="hand-list">
+          <div className="hand-list mx-auto grid w-[min(100%,32rem)] grid-cols-1 gap-2 min-[760px]:gap-3">
             {exercise.handExamples.map((hand) => (
               <article
                 key={hand.label}
-                className="hand-example"
+                className="hand-example grid min-w-0 gap-[0.45rem] rounded-[0.7rem] border border-[rgba(98,160,255,0.4)] bg-[rgba(4,20,26,0.52)] p-[0.6rem] [&_.playing-card]:w-[clamp(2.15rem,10.8vw,2.65rem)]! [&_.playing-card]:border-[1px]! min-[760px]:[&_.playing-card]:w-[clamp(2.45rem,5vw,3.25rem)]!"
                 aria-label={`${hand.label}：${hand.cards
                   .map(({ rank, suit }) => `${rank}${suit}`)
                   .join("、")}`}
               >
-                <div className="hand-example-copy">
-                  <strong>{hand.label}</strong>
-                  <small>{t("lesson.fiveCardExample")}</small>
+                <div className="hand-example-copy flex items-baseline justify-between gap-2">
+                  <strong className="flex items-center gap-[0.4rem] text-[0.82rem] text-[#eef3f7]">
+                    {hand.label}
+                  </strong>
+                  <small className="text-[0.68rem] text-[#8fa3b5]">
+                    {t("lesson.fiveCardExample")}
+                  </small>
                 </div>
                 <CardRow cards={hand.cards} />
               </article>
@@ -187,9 +200,11 @@ export function CardSelectView({ exercise }: { exercise: CardSelectExercise }) {
   return (
     <>
       {exercise.holeCards && exercise.boardCards ? (
-        <div className="poker-table best-five-table">
-          <div className="board-select-zone">
-            <span>{t("lesson.communityCardsCount")}</span>
+        <div className="poker-table best-five-table [&_.playing-card]:w-[clamp(3.15rem,14vw,6rem)]!">
+          <div className="board-select-zone top-[10%] left-1/2 grid w-[96%] justify-items-center gap-[0.4rem] [transform:translateX(-50%)] min-[760px]:top-[27%]">
+            <span className="rounded-full border border-(--blue) bg-[rgba(4,12,18,0.9)] px-[0.65rem] py-1 text-[0.72rem] font-extrabold text-white">
+              {t("lesson.communityCardsCount")}
+            </span>
             <CardRow
               cards={exercise.boardCards}
               selected={selected}
@@ -198,8 +213,10 @@ export function CardSelectView({ exercise }: { exercise: CardSelectExercise }) {
               onSelect={(item) => toggle(item.id)}
             />
           </div>
-          <div className="hole-select-zone">
-            <span>{t("lesson.holeCardsCount")}</span>
+          <div className="hole-select-zone bottom-[5%] left-1/2 grid w-[96%] justify-items-center gap-[0.4rem] [transform:translateX(-50%)] min-[760px]:bottom-[6%]">
+            <span className="rounded-full border border-(--gold) bg-[rgba(4,12,18,0.9)] px-[0.65rem] py-1 text-[0.72rem] font-extrabold text-(--gold)">
+              {t("lesson.holeCardsCount")}
+            </span>
             <CardRow
               cards={exercise.holeCards}
               selected={selected}
@@ -216,7 +233,7 @@ export function CardSelectView({ exercise }: { exercise: CardSelectExercise }) {
           locked={correct}
           selectionLimit={5}
           onCard={(item) => toggle(item.id)}
-          className="selection-table"
+          className="selection-table [&_.board-zone]:w-full [&_.playing-card]:w-[clamp(2.65rem,12.2vw,5.4rem)]! [&_.pot-chip]:hidden!"
         />
       )}
       <CoachPanel exercise={exercise}>
@@ -257,19 +274,22 @@ export function SequenceView({ exercise }: { exercise: SequenceExercise }) {
   };
   return (
     <>
-      <div className="poker-table sequence-table">
-        <ol>
+      <div className="poker-table sequence-table grid place-items-center">
+        <ol className="relative z-[1] m-0 grid w-[min(85%,26rem)] gap-[0.45rem] rounded-[0.8rem] border border-[rgba(105,166,255,0.45)] bg-[rgba(4,20,26,0.5)] py-4 pr-4 pl-12">
           {sequence.map((id) => (
-            <li key={id}>{exercise.items.find((item) => item.id === id)!.label}</li>
+            <li key={id} className="p-[0.4rem] text-[#e5edf5]">
+              {exercise.items.find((item) => item.id === id)!.label}
+            </li>
           ))}
         </ol>
       </div>
       <CoachPanel exercise={exercise}>
-        <div className="sequence-options">
+        <div className="sequence-options grid grid-cols-[repeat(3,1fr)] gap-[0.4rem]">
           {exercise.items.map((item) => (
             <button
               key={item.id}
               type="button"
+              className="min-h-11 min-w-17 cursor-pointer rounded-[0.65rem] border border-[#376694] bg-[#11263b] text-white aria-pressed:border-(--gold) aria-pressed:text-(--gold)"
               aria-pressed={sequence.includes(item.id)}
               disabled={correct}
               onClick={() => add(item.id)}

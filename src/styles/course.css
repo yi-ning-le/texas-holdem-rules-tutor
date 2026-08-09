@@ -1,14 +1,4 @@
 /* Content-driven exercises */
-.group-buttons button,
-.sequence-options button {
-  min-width: 4.25rem;
-  min-height: 2.75rem;
-  border: 1px solid #376694;
-  border-radius: 0.65rem;
-  background: #11263b;
-  color: white;
-  cursor: pointer;
-}
 .task-callout {
   margin: 0;
   padding: 0.65rem 0.75rem;
