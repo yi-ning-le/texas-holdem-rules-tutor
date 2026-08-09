@@ -1,0 +1,59 @@
+.deal-card {
+  animation: deal-in 480ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.motion-disabled *,
+.motion-disabled *::before,
+.motion-disabled *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+}
+
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) rotate(-3deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+@keyframes showdown-winner-card {
+  from {
+    transform: translateY(0);
+    border-color: #e4e6e5;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.34);
+  }
+  to {
+    transform: translateY(-0.45rem);
+    border-color: var(--gold);
+    box-shadow:
+      0 0 0 3px var(--blue),
+      0 0 20px rgba(242, 206, 100, 0.65);
+  }
+}
+
+@keyframes action-marker-move {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
