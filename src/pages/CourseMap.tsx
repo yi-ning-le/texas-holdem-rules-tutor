@@ -54,7 +54,9 @@ export function CourseMap() {
           <LanguageSwitcher />
         </div>
         <div>
-          <p className="eyebrow">{t("course.eyebrow")}</p>
+          <p className="eyebrow text-xs font-bold tracking-[0.18em] uppercase text-[#5c9bff]">
+            {t("course.eyebrow")}
+          </p>
           <h1 className="mt-1 mb-0 flex flex-wrap [font-family:Georgia,'Noto_Serif_SC',serif] text-[clamp(1.8rem,6vw,3.2rem)]">
             <span className="whitespace-nowrap">{t("course.titleLineOne")}</span>
             <span className="whitespace-nowrap">{t("course.titleLineTwo")}</span>
@@ -130,7 +132,9 @@ export function CourseMap() {
         className={`graduation-entry mx-auto mt-4 grid w-[min(100%,74rem)] gap-4 rounded-2xl border border-[#6d5a2c] bg-[linear-gradient(145deg,rgba(69,52,17,0.3),#0b121a)] p-4 min-[760px]:grid-cols-[1fr_auto] ${safeCompleted.length < 8 ? "chapter-locked" : ""}`}
       >
         <div>
-          <p className="eyebrow my-1">{t("course.finishEyebrow")}</p>
+          <p className="eyebrow text-xs font-bold tracking-[0.18em] uppercase text-[#5c9bff] my-1">
+            {t("course.finishEyebrow")}
+          </p>
           <h2 className="my-1">{t("course.graduationTitle")}</h2>
           <p className="my-1">
             {safeCompleted.length < 8 ? t("course.graduationLocked") : t("course.graduationReady")}

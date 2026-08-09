@@ -31,7 +31,9 @@ export function ChapterSummary({ chapterId }: { chapterId: number }) {
         >
           ✓
         </span>
-        <p className="eyebrow">{t("common.chapterComplete", { chapter: chapter.id })}</p>
+        <p className="eyebrow text-xs font-bold tracking-[0.18em] uppercase text-[#5c9bff]">
+          {t("common.chapterComplete", { chapter: chapter.id })}
+        </p>
         <h1 className="mx-0 mt-2 mb-4 [font-family:Georgia,'Noto_Serif_SC',serif] text-[clamp(2.4rem,8vw,4rem)] leading-[0.95] tracking-[-0.04em]">
           {chapter.name}
         </h1>

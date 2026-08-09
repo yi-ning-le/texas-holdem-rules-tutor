@@ -57,8 +57,3 @@ button:disabled {
 .playing-card.card-selected:disabled {
   opacity: 1;
 }
-
-.eyebrow {
-  @apply text-xs font-bold tracking-[0.18em] uppercase;
-  color: #5c9bff;
-}

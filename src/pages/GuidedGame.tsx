@@ -103,7 +103,7 @@ export function GuidedGame() {
             className="coach-panel game-coach flex min-w-0 flex-col gap-[0.55rem] rounded-[1rem] border border-(--line) bg-[linear-gradient(145deg,rgba(15,25,37,0.98),rgba(7,13,20,0.98))] p-3 [box-shadow:0_16px_35px_rgba(0,0,0,0.25)] min-[760px]:gap-[0.65rem] min-[760px]:p-[0.85rem] min-[1000px]:max-h-[calc(100vh-7.5rem)] min-[1000px]:gap-[0.9rem] min-[1000px]:overflow-y-auto min-[1000px]:p-6"
             aria-labelledby="guided-task-heading"
           >
-            <p className="eyebrow">
+            <p className="eyebrow text-xs font-bold tracking-[0.18em] uppercase text-[#5c9bff]">
               {hand.title} · {decision.snapshot.street}
             </p>
             <h1
@@ -113,7 +113,9 @@ export function GuidedGame() {
               {decision.title}
             </h1>
             <p className="coach-copy m-0 leading-[1.5] text-[#aebdcb]">{decision.fact}</p>
-            <p className="task-callout">{t("guided.goal", { goal: decision.goal })}</p>
+            <p className="task-callout m-0 border-l-3 border-(--blue) bg-[rgba(25,73,126,0.2)] px-[0.75rem] py-[0.65rem] text-[0.86rem] text-[#e5edf5]">
+              {t("guided.goal", { goal: decision.goal })}
+            </p>
             {hand.hintLevel === "full" ? (
               <p className="proactive-hint m-0 rounded-[0.65rem] border border-[#77632d] bg-[rgba(100,77,19,0.18)] p-[0.65rem] text-[0.8rem] leading-[1.45] text-[#f3dc93]">
                 {t("guided.fullHint", { action: actionLabels[decision.expected] })}

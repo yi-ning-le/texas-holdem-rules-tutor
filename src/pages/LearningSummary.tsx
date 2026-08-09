@@ -55,7 +55,9 @@ export function LearningSummary() {
         >
           ✓
         </span>
-        <p className="eyebrow">{t("learning.eyebrow")}</p>
+        <p className="eyebrow text-xs font-bold tracking-[0.18em] uppercase text-[#5c9bff]">
+          {t("learning.eyebrow")}
+        </p>
         <h1 className="mx-0 mt-2 mb-4 [font-family:Georgia,'Noto_Serif_SC',serif] text-[clamp(2.4rem,8vw,4rem)] leading-[0.95] tracking-[-0.04em]">
           {achieved ? t("learning.titleAchieved") : t("learning.titleNotAchieved")}
         </h1>

@@ -90,19 +90,21 @@ export function CoachPanel({ exercise, children }: { exercise: Exercise; childre
       className="coach-panel flex min-w-0 flex-col gap-[0.55rem] rounded-[1rem] border border-(--line) bg-[linear-gradient(145deg,rgba(15,25,37,0.98),rgba(7,13,20,0.98))] p-3 [box-shadow:0_16px_35px_rgba(0,0,0,0.25)] min-[760px]:gap-[0.65rem] min-[760px]:p-[0.85rem] min-[1000px]:gap-[0.9rem] min-[1000px]:p-6"
       aria-labelledby="task-heading"
     >
-      <p className="eyebrow">
+      <p className="eyebrow text-xs font-bold tracking-[0.18em] uppercase text-[#5c9bff]">
         {t("lesson.currentTask", { current: step + 1, total: chapter.exercises.length })}
       </p>
       <h1 id="task-heading" className="mt-[-0.3rem] mb-0 text-[clamp(1.35rem,6vw,2rem)]">
         {exercise.title}
       </h1>
       <p className="coach-copy m-0 leading-[1.5] text-[#aebdcb]">{exercise.explanation}</p>
-      <p className="task-callout">{exercise.task}</p>
+      <p className="task-callout m-0 border-l-3 border-(--blue) bg-[rgba(25,73,126,0.2)] px-[0.75rem] py-[0.65rem] text-[0.86rem] text-[#e5edf5]">
+        {exercise.task}
+      </p>
       {children}
       <FeedbackBox />
       <button
         type="button"
-        className="button-primary flex min-h-12 w-full items-center justify-center gap-3 rounded-xl px-5 py-3 font-bold! text-white no-underline [background:linear-gradient(135deg,#1769e9,#3987ff)] [box-shadow:0_10px_28px_rgba(23,105,233,0.25)] transition [&:hover:not(:disabled)]:brightness-[1.12] [&:hover:not(:disabled)]:[transform:translateY(-1px)] lesson-next"
+        className="button-primary flex min-h-12 w-full items-center justify-center gap-3 rounded-xl px-5 py-3 font-bold! text-white no-underline [background:linear-gradient(135deg,#1769e9,#3987ff)] [box-shadow:0_10px_28px_rgba(23,105,233,0.25)] transition [&:hover:not(:disabled)]:brightness-[1.12] [&:hover:not(:disabled)]:[transform:translateY(-1px)] lesson-next [flex:0_0_auto]"
         disabled={!correct}
         onClick={() => {
           const last = step === chapter.exercises.length - 1;

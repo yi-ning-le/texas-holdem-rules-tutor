@@ -41,7 +41,9 @@ export function Home() {
     >
       <section className="home-card relative z-[2] w-[min(100%,35rem)] px-5 py-8">
         <LanguageSwitcher className="home-language absolute top-2 right-5" />
-        <p className="eyebrow">{t("home.eyebrow")}</p>
+        <p className="eyebrow text-xs font-bold tracking-[0.18em] uppercase text-[#5c9bff]">
+          {t("home.eyebrow")}
+        </p>
         <h1 className="mx-0 mt-2 mb-4 [font-family:Georgia,'Noto_Serif_SC',serif] text-[clamp(2.8rem,10vw,5rem)] leading-[0.95] tracking-[-0.04em]">
           {t("brand.name")}
         </h1>
