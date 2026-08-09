@@ -28,7 +28,7 @@ export function ActionGlossaryView({ exercise }: { exercise: SpecialExercise }) 
   return (
     <>
       <div
-        className="poker-table glossary-table block text-center [&>*]:absolute [&>*]:z-[1]"
+        className="poker-table glossary-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px] block text-center"
         data-action={currentAction?.id ?? "neutral"}
       >
         <div className="glossary-opponent top-[3%] left-1/2 grid w-[92%] justify-items-center gap-1 [transform:translateX(-50%)]">

@@ -30,7 +30,10 @@ function PositionTable({
 }) {
   const { t } = useI18n();
   return (
-    <div className="poker-table position-table" aria-label={t("lesson.positionAria")}>
+    <div
+      className="poker-table position-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px]"
+      aria-label={t("lesson.positionAria")}
+    >
       {exercise.options.map((option) => (
         <button
           key={option.id}
@@ -107,14 +110,14 @@ export function ChoiceView({ exercise }: { exercise: ChoiceExercise }) {
           onSelect={choose}
         />
       ) : exercise.id === "6-4" ? (
-        <div className="poker-table position-table position-round-table">
+        <div className="poker-table position-table position-round-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px]">
           <p className="top-[48%] left-1/2 w-[80%] text-center text-(--gold) [transform:translate(-50%,-50%)]">
             {t("lesson.position.roundEnd")}
           </p>
         </div>
       ) : exercise.handExamples ? (
         <div
-          className="poker-table hand-groups-table question-hands-table flex min-h-0! flex-col justify-center gap-3 px-8 py-10 min-[760px]:min-h-[34rem]! min-[760px]:p-8 min-[1000px]:min-h-[calc(100vh-7.5rem)]! [&>*]:relative! [&>*]:z-[1]"
+          className="poker-table hand-groups-table question-hands-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px] flex min-h-0! flex-col justify-center gap-3 px-8 py-10 min-[760px]:min-h-[34rem]! min-[760px]:p-8 min-[1000px]:min-h-[calc(100vh-7.5rem)]! [&>*]:relative! [&>*]:z-[1]"
           aria-label={t("lesson.handQuestionAria")}
         >
           <div className="hand-list mx-auto grid w-[min(100%,32rem)] grid-cols-1 gap-2 min-[760px]:gap-3">
@@ -202,7 +205,7 @@ export function CardSelectView({ exercise }: { exercise: CardSelectExercise }) {
   return (
     <>
       {exercise.holeCards && exercise.boardCards ? (
-        <div className="poker-table best-five-table [&_.playing-card]:w-[clamp(3.15rem,14vw,6rem)]!">
+        <div className="poker-table best-five-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px] [&_.playing-card]:w-[clamp(3.15rem,14vw,6rem)]!">
           <div className="board-select-zone top-[10%] left-1/2 grid w-[96%] justify-items-center gap-[0.4rem] [transform:translateX(-50%)] min-[760px]:top-[27%]">
             <span className="rounded-full border border-(--blue) bg-[rgba(4,12,18,0.9)] px-[0.65rem] py-1 text-[0.72rem] font-extrabold text-white">
               {t("lesson.communityCardsCount")}
@@ -278,7 +281,7 @@ export function SequenceView({ exercise }: { exercise: SequenceExercise }) {
   };
   return (
     <>
-      <div className="poker-table sequence-table grid place-items-center">
+      <div className="poker-table sequence-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px] grid place-items-center">
         <ol className="relative z-[1] m-0 grid w-[min(85%,26rem)] gap-[0.45rem] rounded-[0.8rem] border border-[rgba(105,166,255,0.45)] bg-[rgba(4,20,26,0.5)] py-4 pr-4 pl-12">
           {sequence.map((id) => (
             <li key={id} className="p-[0.4rem] text-[#e5edf5]">
