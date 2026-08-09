@@ -1,7 +1,4 @@
 @media (min-width: 760px) {
-  .home-actions {
-    grid-template-columns: 1fr auto;
-  }
   .button-secondary {
     width: auto;
   }
@@ -104,14 +101,6 @@
 }
 
 @media (min-width: 1000px) {
-  .home-shell {
-    grid-template-columns: minmax(25rem, 0.8fr) minmax(38rem, 1.2fr);
-    gap: 2rem;
-    padding: 4rem;
-  }
-  .home-table {
-    display: block;
-  }
   .lesson-layout {
     padding: 1.25rem;
     min-height: calc(100vh - 5rem);

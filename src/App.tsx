@@ -79,7 +79,7 @@ function App() {
   return (
     <>
       <a
-        className="skip-link"
+        className="skip-link fixed top-[max(0.5rem,env(safe-area-inset-top))] left-[max(0.5rem,env(safe-area-inset-left))] z-[100] rounded-[0.6rem] bg-white px-4 py-[0.7rem] font-extrabold text-[#070a0d] [transform:translateY(-200%)] focus-visible:[transform:translateY(0)]"
         href="#main-content"
         onClick={(event) => {
           event.preventDefault();
