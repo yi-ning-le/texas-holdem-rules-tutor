@@ -134,9 +134,7 @@
   font-size: 0.75rem;
 }
 .seat > span,
-.showdown-player > span,
-.action-opponent > span,
-.action-you > span {
+.showdown-player > span {
   padding: 0.25rem 0.7rem;
   border: 1px solid var(--blue);
   border-radius: 999px;
@@ -290,71 +288,12 @@ button.playing-card:hover:not(:disabled) {
   color: #d8e5df;
   font-size: 0.72rem;
 }
-.showdown-table .card-selected {
-  animation: showdown-winner-card 250ms ease both;
-  animation-delay: 0ms !important;
-}
-.winner-seat > span {
-  border-color: var(--gold);
-  box-shadow: 0 0 20px rgba(242, 206, 100, 0.5);
-}
-.showdown-nonwinner {
+.game-player.showdown-nonwinner {
   opacity: 0.78;
 }
-.showdown-nonwinner > span,
 .game-player.showdown-nonwinner > span {
   border-color: #4f6171;
   color: #b7c0c7;
-}
-.showdown-hand-label {
-  color: #9fb0c0 !important;
-}
-.showdown-table .board-zone {
-  top: 42%;
-}
-.showdown-table .pot-chip {
-  top: 64%;
-  left: 16%;
-}
-
-/* Action table */
-.action-opponent,
-.action-you {
-  left: 50%;
-  transform: translateX(-50%);
-  display: grid;
-  justify-items: center;
-  gap: 0.55rem;
-  color: #e1e8ee;
-}
-.action-opponent {
-  top: 6%;
-}
-.action-opponent > strong {
-  color: #fff;
-  background: #17355b;
-  border: 1px solid #4e95ff;
-  border-radius: 999px;
-  padding: 0.3rem 0.7rem;
-  font-size: 0.75rem;
-}
-.action-you {
-  top: 53%;
-}
-.action-you > strong {
-  font-size: 1.05rem;
-}
-.action-you > small {
-  color: #9eb5aa;
-}
-.action-pot {
-  top: 42%;
-}
-.pot-grown {
-  box-shadow:
-    0 7px 0 #75591d,
-    0 0 30px rgba(242, 206, 100, 0.7);
-  background: #b68b2b;
 }
 .action-buttons {
   left: 4%;
@@ -363,16 +302,6 @@ button.playing-card:hover:not(:disabled) {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
-}
-.action-buttons.lesson-action-buttons {
-  position: static;
-  inset: auto;
-  transform: none;
-  width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.action-table .action-you {
-  display: none;
 }
 .action-buttons button,
 .answer-grid button {

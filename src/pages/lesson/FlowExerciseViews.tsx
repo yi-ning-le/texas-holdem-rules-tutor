@@ -29,30 +29,32 @@ export function ShowdownView({ exercise }: { exercise: SpecialExercise }) {
   };
   return (
     <>
-      <div className="poker-table showdown-table">
+      <div className="poker-table showdown-table [&_.card-selected]:[animation:showdown-winner-card_250ms_ease_both]! [&_.card-selected]:[animation-delay:0ms]! motion-reduce:[&_.card-selected]:[animation-duration:1ms]! [.motion-disabled_&_.card-selected]:[animation-duration:1ms]! [&_.playing-card]:w-[clamp(2.85rem,13vw,6.5rem)]!">
         <div
-          className={`showdown-player player-top ${compared ? "winner-seat" : ""}`}
+          className={`showdown-player player-top ${compared ? "winner-seat [&>span]:border-(--gold)! [&>span]:[box-shadow:0_0_20px_rgba(242,206,100,0.5)]" : ""}`}
           data-player="A"
         >
           <span>{compared ? t("lesson.showdown.winnerA") : t("common.playerA")}</span>
           <CardRow cards={deal.playerA!} highlighted={compared ? bestAIds : []} />
         </div>
-        <div className="board-zone">
+        <div className="board-zone top-[42%]!">
           <CardRow cards={deal.board!} highlighted={compared ? bestAIds : []} />
         </div>
-        <div className="pot-chip">
+        <div className="pot-chip top-[64%]! left-[16%]! min-[760px]:top-[62%]! min-[760px]:left-1/2!">
           {t("common.pot")}
           <br />
           <strong>200</strong>
         </div>
         <div
-          className={`showdown-player player-bottom ${compared ? "showdown-nonwinner" : ""}`}
+          className={`showdown-player player-bottom ${compared ? "showdown-nonwinner opacity-[0.78] [&>span]:border-[#4f6171]! [&>span]:text-[#b7c0c7]!" : ""}`}
           data-player="B"
         >
           <span>{t("common.playerB")}</span>
           <CardRow cards={deal.playerB!} />
           {compared ? (
-            <strong className="showdown-hand-label">{t("lesson.showdown.tripsNine")}</strong>
+            <strong className="showdown-hand-label text-[#9fb0c0]!">
+              {t("lesson.showdown.tripsNine")}
+            </strong>
           ) : null}
         </div>
       </div>
@@ -107,9 +109,16 @@ export function StreetAdvanceView({ exercise }: { exercise: SpecialExercise }) {
     <>
       <DealTable board={exercise.deal!.board!.slice(0, boardCount)} className="street-table" />
       <CoachPanel exercise={exercise}>
-        <div className="street-progress">
+        <div className="street-progress flex flex-wrap gap-[0.3rem]">
           {stages.map((stage, index) => (
-            <span key={stage} className={index <= substep ? "street-current" : ""}>
+            <span
+              key={stage}
+              className={
+                index <= substep
+                  ? "street-current rounded-full bg-[#1c579d] px-[0.45rem] py-[0.3rem] text-[0.7rem] text-white"
+                  : "rounded-full bg-[#0a1722] px-[0.45rem] py-[0.3rem] text-[0.7rem] text-[#65788b]"
+              }
+            >
               {stage}
             </span>
           ))}
@@ -139,26 +148,34 @@ export function CallActionView({ exercise }: { exercise: SpecialExercise }) {
   return (
     <>
       <div className="poker-table action-table">
-        <div className="action-opponent">
-          <span>{t("common.opponent")}</span>
+        <div className="action-opponent top-[6%] left-1/2 grid justify-items-center gap-[0.55rem] text-[#e1e8ee] [transform:translateX(-50%)]">
+          <span className="rounded-full border border-(--blue) bg-[rgba(4,12,18,0.86)] px-[0.7rem] py-1 font-bold text-white">
+            {t("common.opponent")}
+          </span>
           <div className="back-row">
             <div className="card-back">♠</div>
             <div className="card-back">♠</div>
           </div>
-          <strong>{t("lesson.call.bet50")}</strong>
+          <strong className="rounded-full border border-[#4e95ff] bg-[#17355b] px-[0.7rem] py-[0.3rem] text-[0.75rem] text-white">
+            {t("lesson.call.bet50")}
+          </strong>
         </div>
-        <div className={`pot-chip action-pot ${correct ? "pot-grown" : ""}`}>
+        <div
+          className={`pot-chip action-pot top-[42%]! ${correct ? "pot-grown bg-[#b68b2b]! [box-shadow:0_7px_0_#75591d,0_0_30px_rgba(242,206,100,0.7)]!" : ""}`}
+        >
           {t("common.pot")}
           <br />
           <strong>{pot}</strong>
         </div>
-        <div className="action-you">
-          <span>{t("common.you")}</span>
-          <strong>{t("lesson.call.stack", { stack })}</strong>
+        <div className="action-you top-[53%] left-1/2 hidden! justify-items-center gap-[0.55rem] text-[#e1e8ee] [transform:translateX(-50%)] min-[760px]:grid!">
+          <span className="rounded-full border border-(--blue) bg-[rgba(4,12,18,0.86)] px-[0.7rem] py-1 font-bold text-white">
+            {t("common.you")}
+          </span>
+          <strong className="text-[1.05rem]">{t("lesson.call.stack", { stack })}</strong>
           {correct ? (
-            <small>{t("lesson.call.matched")}</small>
+            <small className="text-[#9eb5aa]">{t("lesson.call.matched")}</small>
           ) : (
-            <small>{t("lesson.call.waiting")}</small>
+            <small className="text-[#9eb5aa]">{t("lesson.call.waiting")}</small>
           )}
         </div>
       </div>
@@ -177,7 +194,7 @@ export function CallActionView({ exercise }: { exercise: SpecialExercise }) {
             <strong>500</strong>
           </span>
         </div>
-        <div className="action-buttons lesson-action-buttons">
+        <div className="action-buttons lesson-action-buttons static! inset-auto! w-full! grid-cols-[repeat(2,minmax(0,1fr))]! [transform:none]!">
           {(
             [
               ["fold", "Fold", t("lesson.action.foldShort")],

@@ -54,13 +54,6 @@
   .poker-table {
     min-height: 34rem;
   }
-  .showdown-table .pot-chip {
-    top: 62%;
-    left: 50%;
-  }
-  .action-table .action-you {
-    display: grid;
-  }
   .generic-table.has-two-players .pot-chip {
     display: grid;
   }

@@ -7,22 +7,3 @@
 .generic-table.has-two-players .pot-chip {
   display: none;
 }
-.showdown-table .playing-card {
-  width: clamp(2.85rem, 13vw, 6.5rem);
-}
-.street-progress {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-}
-.street-progress span {
-  padding: 0.3rem 0.45rem;
-  border-radius: 999px;
-  background: #0a1722;
-  color: #65788b;
-  font-size: 0.7rem;
-}
-.street-progress .street-current {
-  color: white;
-  background: #1c579d;
-}
