@@ -81,7 +81,7 @@ export function GraduationGame() {
         progress={t("common.decisionProgress", { current: Math.min(step + 1, 3), total: 3 })}
       />
       <section
-        className="lesson-layout game-layout"
+        className="lesson-layout game-layout w-full"
         data-hint-level="none"
         key={`graduation-${step}-${replayNonce}`}
       >
@@ -101,9 +101,15 @@ export function GraduationGame() {
             winner={winner}
             winnerBest={winnerBest}
           />
-          <aside className="coach-panel game-coach" aria-labelledby="graduation-task-heading">
+          <aside
+            className="coach-panel game-coach min-[1000px]:max-h-[calc(100vh-7.5rem)] min-[1000px]:overflow-y-auto"
+            aria-labelledby="graduation-task-heading"
+          >
             <p className="eyebrow">{t("graduation.eyebrow")}</p>
-            <h1 id="graduation-task-heading">
+            <h1
+              id="graduation-task-heading"
+              className="mt-[-0.15rem]! mb-0! text-[clamp(1.35rem,6vw,2rem)]!"
+            >
               {isShowdown ? t("graduation.compare") : decision.title}
             </h1>
             <p className="coach-copy">{isShowdown ? t("graduation.compareCopy") : decision.fact}</p>
@@ -138,7 +144,10 @@ export function GraduationGame() {
                 </button>
               </div>
             ) : (
-              <div className="action-buttons game-actions" aria-label={t("lesson.actionAria")}>
+              <div
+                className="action-buttons game-actions left-auto! right-auto! bottom-auto! grid-cols-[repeat(2,minmax(0,1fr))]! [&>button]:min-h-12! [&>button]:min-w-0! [&>button]:p-[0.45rem]! [&>button]:text-[0.82rem]!"
+                aria-label={t("lesson.actionAria")}
+              >
                 {(Object.keys(actionLabels) as PokerAction[]).map((action) => (
                   <button
                     key={action}
@@ -152,10 +161,18 @@ export function GraduationGame() {
                 ))}
               </div>
             )}
-            <button type="button" className="button-secondary help-request" onClick={showHelp}>
+            <button
+              type="button"
+              className="button-secondary help-request min-h-[2.8rem]! py-2!"
+              onClick={showHelp}
+            >
               {t("common.help")}
             </button>
-            {helpShown ? <p className="requested-help">{localizedGame.help}</p> : null}
+            {helpShown ? (
+              <p className="requested-help m-0 rounded-[0.65rem] border border-[#31577e] bg-[rgba(24,66,111,0.2)] p-[0.65rem] text-[0.8rem] leading-[1.45] text-[#b9d5f7]">
+                {localizedGame.help}
+              </p>
+            ) : null}
             {feedback ? (
               <div
                 className={`feedback-box feedback-${feedback.kind}`}
@@ -169,31 +186,37 @@ export function GraduationGame() {
               <div className="feedback-placeholder">{t("graduation.feedback.placeholder")}</div>
             )}
             {showComparison ? (
-              <div className="showdown-summary">
-                <strong>{t("graduation.result")}</strong>
-                <span>
+              <div className="showdown-summary grid gap-1 rounded-[0.7rem] border border-[#806b32] bg-[#11160f] p-[0.7rem]">
+                <strong className="text-(--gold)">{t("graduation.result")}</strong>
+                <span className="m-0 text-[0.78rem] leading-[1.45] text-[#b8c4cd]">
                   {t("guided.heroBest", {
                     cards: showdown.hero.cards.map(({ id }) => id).join(" "),
                     hand: localize(showdown.hero.name),
                   })}
                 </span>
-                <span>
+                <span className="m-0 text-[0.78rem] leading-[1.45] text-[#b8c4cd]">
                   {t("guided.opponentBest", {
                     cards: showdown.opponent.cards.map(({ id }) => id).join(" "),
                     hand: localize(showdown.opponent.name),
                   })}
                 </span>
-                <p>{t("graduation.resultReason")}</p>
+                <p className="m-0 text-[0.78rem] leading-[1.45] text-[#b8c4cd]">
+                  {t("graduation.resultReason")}
+                </p>
               </div>
             ) : null}
             {needsRestart ? (
-              <button type="button" className="button-primary game-next" onClick={restart}>
+              <button
+                type="button"
+                className="button-primary game-next [flex:0_0_auto]"
+                onClick={restart}
+              >
                 {t("graduation.restartHand")}
               </button>
             ) : (
               <button
                 type="button"
-                className="button-primary game-next"
+                className="button-primary game-next [flex:0_0_auto]"
                 disabled={!ready}
                 onClick={continueGame}
               >

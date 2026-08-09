@@ -53,9 +53,16 @@ export function GameTable({
   const { t } = useI18n();
   const highlightedBest = winner ? winnerBest : [];
   return (
-    <div className="poker-table game-table" aria-label={t("table.aria")}>
-      <div className={`game-player game-opponent ${winner === "hero" ? "showdown-nonwinner" : ""}`}>
-        <span>{t("table.opponentStack", { stack: opponentStack })}</span>
+    <div
+      className="poker-table game-table min-h-[25rem]! min-[760px]:min-h-[34rem]! min-[1000px]:min-h-[calc(100vh-7.5rem)]! [&_.playing-card]:w-[clamp(3.05rem,14vw,6.25rem)]!"
+      aria-label={t("table.aria")}
+    >
+      <div
+        className={`game-player game-opponent top-[3%] left-1/2 grid justify-items-center gap-[0.35rem] [transform:translateX(-50%)] ${winner === "hero" ? "showdown-nonwinner opacity-[0.78] [&>span]:border-[#4f6171]! [&>span]:text-[#b7c0c7]!" : ""}`}
+      >
+        <span className="rounded-full border border-(--blue) bg-[rgba(4,12,18,0.9)] px-[0.7rem] py-1 text-[0.75rem] font-extrabold">
+          {t("table.opponentStack", { stack: opponentStack })}
+        </span>
         {revealOpponent ? (
           <CardRow
             cards={opponentCards}
@@ -68,21 +75,30 @@ export function GameTable({
           </div>
         )}
       </div>
-      <div className="game-board">
+      <div className="game-board top-[39%] left-1/2 w-[96%] [transform:translate(-50%,-50%)] min-[760px]:top-[42%]">
         {boardCount > 0 ? (
           <CardRow cards={board.slice(0, boardCount)} highlighted={highlightedBest} />
         ) : (
           <p className="empty-board">{t("table.waitingFlop")}</p>
         )}
       </div>
-      <div className="game-facts" aria-live="polite">
-        <span>
-          {t("common.pot")} <strong>{pot}</strong>
+      <div
+        className="game-facts top-[64%] left-1/2 flex gap-2 whitespace-nowrap [transform:translateX(-50%)] min-[760px]:top-[65%]"
+        aria-live="polite"
+      >
+        <span className="rounded-full border border-[rgba(118,166,219,0.45)] bg-[rgba(4,20,26,0.82)] px-[0.65rem] py-[0.4rem] text-[0.7rem] text-[#9eb2c4]">
+          {t("common.pot")} <strong className="text-white">{pot}</strong>
         </span>
-        <span>{t("table.actor", { actor })}</span>
+        <span className="rounded-full border border-[rgba(118,166,219,0.45)] bg-[rgba(4,20,26,0.82)] px-[0.65rem] py-[0.4rem] text-[0.7rem] text-[#9eb2c4]">
+          {t("table.actor", { actor })}
+        </span>
       </div>
-      <div className={`game-player game-hero ${winner === "opponent" ? "showdown-nonwinner" : ""}`}>
-        <span>{t("table.heroStack", { stack: heroStack })}</span>
+      <div
+        className={`game-player game-hero bottom-[3%] left-1/2 grid justify-items-center gap-[0.35rem] [transform:translateX(-50%)] ${winner === "opponent" ? "showdown-nonwinner opacity-[0.78] [&>span]:border-[#4f6171]! [&>span]:text-[#b7c0c7]!" : ""}`}
+      >
+        <span className="rounded-full border border-(--gold) bg-[rgba(4,12,18,0.9)] px-[0.7rem] py-1 text-[0.75rem] font-extrabold text-(--gold)">
+          {t("table.heroStack", { stack: heroStack })}
+        </span>
         <CardRow cards={holeCards} highlighted={winner === "hero" ? highlightedBest : []} />
       </div>
     </div>

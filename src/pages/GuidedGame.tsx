@@ -72,7 +72,7 @@ export function GuidedGame() {
         progress={t("common.handProgress", { current: handIndex + 1, total: 3 })}
       />
       <section
-        className="lesson-layout game-layout"
+        className="lesson-layout game-layout w-full"
         data-hint-level={hand.hintLevel}
         key={`${hand.id}-${decision.id}-${replayNonce}`}
       >
@@ -90,21 +90,34 @@ export function GuidedGame() {
             winner={winner}
             winnerBest={winnerBest}
           />
-          <aside className="coach-panel game-coach" aria-labelledby="guided-task-heading">
+          <aside
+            className="coach-panel game-coach min-[1000px]:max-h-[calc(100vh-7.5rem)] min-[1000px]:overflow-y-auto"
+            aria-labelledby="guided-task-heading"
+          >
             <p className="eyebrow">
               {hand.title} · {decision.snapshot.street}
             </p>
-            <h1 id="guided-task-heading">{decision.title}</h1>
+            <h1
+              id="guided-task-heading"
+              className="mt-[-0.15rem]! mb-0! text-[clamp(1.35rem,6vw,2rem)]!"
+            >
+              {decision.title}
+            </h1>
             <p className="coach-copy">{decision.fact}</p>
             <p className="task-callout">{t("guided.goal", { goal: decision.goal })}</p>
             {hand.hintLevel === "full" ? (
-              <p className="proactive-hint">
+              <p className="proactive-hint m-0 rounded-[0.65rem] border border-[#77632d] bg-[rgba(100,77,19,0.18)] p-[0.65rem] text-[0.8rem] leading-[1.45] text-[#f3dc93]">
                 {t("guided.fullHint", { action: actionLabels[decision.expected] })}
               </p>
             ) : hand.hintLevel === "reduced" ? (
-              <p className="proactive-hint">{t("guided.reducedHint")}</p>
+              <p className="proactive-hint m-0 rounded-[0.65rem] border border-[#77632d] bg-[rgba(100,77,19,0.18)] p-[0.65rem] text-[0.8rem] leading-[1.45] text-[#f3dc93]">
+                {t("guided.reducedHint")}
+              </p>
             ) : null}
-            <div className="action-buttons game-actions" aria-label={t("lesson.actionAria")}>
+            <div
+              className="action-buttons game-actions left-auto! right-auto! bottom-auto! grid-cols-[repeat(2,minmax(0,1fr))]! [&>button]:min-h-12! [&>button]:min-w-0! [&>button]:p-[0.45rem]! [&>button]:text-[0.82rem]!"
+              aria-label={t("lesson.actionAria")}
+            >
               {(Object.keys(actionLabels) as PokerAction[]).map((action) => (
                 <button
                   key={action}
@@ -117,10 +130,18 @@ export function GuidedGame() {
                 </button>
               ))}
             </div>
-            <button type="button" className="button-secondary help-request" onClick={showHelp}>
+            <button
+              type="button"
+              className="button-secondary help-request min-h-[2.8rem]! py-2!"
+              onClick={showHelp}
+            >
               {t("common.help")}
             </button>
-            {helpShown ? <p className="requested-help">{hand.help}</p> : null}
+            {helpShown ? (
+              <p className="requested-help m-0 rounded-[0.65rem] border border-[#31577e] bg-[rgba(24,66,111,0.2)] p-[0.65rem] text-[0.8rem] leading-[1.45] text-[#b9d5f7]">
+                {hand.help}
+              </p>
+            ) : null}
             {feedback ? (
               <div
                 className={`feedback-box feedback-${feedback.kind}`}
@@ -134,26 +155,26 @@ export function GuidedGame() {
               <div className="feedback-placeholder">{t("guided.feedback.placeholder")}</div>
             )}
             {showdown ? (
-              <div className="showdown-summary">
-                <strong>{t("guided.showdownWin")}</strong>
-                <span>
+              <div className="showdown-summary grid gap-1 rounded-[0.7rem] border border-[#806b32] bg-[#11160f] p-[0.7rem]">
+                <strong className="text-(--gold)">{t("guided.showdownWin")}</strong>
+                <span className="m-0 text-[0.78rem] leading-[1.45] text-[#b8c4cd]">
                   {t("guided.heroBest", {
                     cards: showdown.hero.cards.map(({ id }) => id).join(" "),
                     hand: localize(showdown.hero.name),
                   })}
                 </span>
-                <span>
+                <span className="m-0 text-[0.78rem] leading-[1.45] text-[#b8c4cd]">
                   {t("guided.opponentBest", {
                     cards: showdown.opponent.cards.map(({ id }) => id).join(" "),
                     hand: localize(showdown.opponent.name),
                   })}
                 </span>
-                <p>{hand.result}</p>
+                <p className="m-0 text-[0.78rem] leading-[1.45] text-[#b8c4cd]">{hand.result}</p>
               </div>
             ) : null}
             <button
               type="button"
-              className="button-primary game-next"
+              className="button-primary game-next [flex:0_0_auto]"
               disabled={!ready}
               onClick={continueGame}
             >

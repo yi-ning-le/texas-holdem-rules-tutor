@@ -288,13 +288,6 @@ button.playing-card:hover:not(:disabled) {
   color: #d8e5df;
   font-size: 0.72rem;
 }
-.game-player.showdown-nonwinner {
-  opacity: 0.78;
-}
-.game-player.showdown-nonwinner > span {
-  border-color: #4f6171;
-  color: #b7c0c7;
-}
 .action-buttons {
   left: 4%;
   right: 4%;
