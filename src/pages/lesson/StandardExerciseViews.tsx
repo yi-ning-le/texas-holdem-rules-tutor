@@ -38,7 +38,7 @@ function PositionTable({
         <button
           key={option.id}
           type="button"
-          className={`position-seat position-choice min-h-11 max-w-32 cursor-pointer rounded-full border border-(--blue) bg-[#08141d] px-[0.7rem] py-2 font-extrabold! text-white aria-pressed:border-(--gold) aria-pressed:bg-[#17365a] has-[.action-marker]:[box-shadow:0_0_0_4px_rgba(242,206,100,0.5)] ${positionClasses[option.id]}`}
+          className={`position-seat position-choice min-h-11 max-w-32 cursor-pointer rounded-full border border-(--blue) bg-[#08141d] px-[0.7rem] py-2 font-extrabold! text-white aria-pressed:border-(--gold) aria-pressed:bg-[#17365a] disabled:aria-pressed:opacity-100! has-[.action-marker]:[box-shadow:0_0_0_4px_rgba(242,206,100,0.5)] ${positionClasses[option.id]}`}
           aria-label={option.label}
           aria-pressed={selected === option.id}
           disabled={correct}
@@ -296,7 +296,7 @@ export function SequenceView({ exercise }: { exercise: SequenceExercise }) {
             <button
               key={item.id}
               type="button"
-              className="min-h-11 min-w-17 cursor-pointer rounded-[0.65rem] border border-[#376694] bg-[#11263b] text-white aria-pressed:border-(--gold) aria-pressed:text-(--gold)"
+              className="min-h-11 min-w-17 cursor-pointer rounded-[0.65rem] border border-[#376694] bg-[#11263b] text-white aria-pressed:border-(--gold) aria-pressed:text-(--gold) disabled:aria-pressed:opacity-100!"
               aria-pressed={sequence.includes(item.id)}
               disabled={correct}
               onClick={() => add(item.id)}
