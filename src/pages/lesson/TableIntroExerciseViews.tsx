@@ -1,0 +1,273 @@
+import { useState } from "react";
+import { type SpecialExercise } from "../../content/lessons";
+import { type Card } from "../../domain/poker";
+import { useCourseStore } from "../../store/courseStore";
+import { useI18n } from "../../i18n";
+import { useLocalizedContent } from "../../i18n/content";
+import { CardRow, CoachPanel } from "./LessonShared";
+
+export function HoleCardsView({ exercise }: { exercise: SpecialExercise }) {
+  const { t } = useI18n();
+  const cards = exercise.deal!.playerA!;
+  const selected = useCourseStore((state) => state.selectedIds);
+  const correct = useCourseStore((state) => state.feedback?.kind === "correct");
+  const toggle = useCourseStore((state) => state.toggleSelected);
+  const setFeedback = useCourseStore((state) => state.setFeedback);
+  const select = (item: Card) => {
+    if (correct) return;
+    const next = selected.includes(item.id)
+      ? selected.filter((id) => id !== item.id)
+      : [...selected, item.id];
+    toggle(item.id, 2);
+    if (next.length === 2)
+      setFeedback({ kind: "correct", explanation: t("lesson.holeCardsFound") }, "认识牌桌");
+  };
+  return (
+    <>
+      <div className="poker-table scene-one-table">
+        <div className="seat seat-top">
+          <span>{t("common.playerA")}</span>
+          <div className="back-row">
+            {[1, 2].map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="card-back"
+                aria-label={t("lesson.otherHoleCards")}
+                disabled={correct}
+                onClick={() =>
+                  setFeedback(
+                    { kind: "incorrect", explanation: t("lesson.yourHoleCardsBelow") },
+                    "认识牌桌",
+                  )
+                }
+              >
+                ♠
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="board-zone">
+          <p className="empty-board">{t("lesson.communityPlaceholder")}</p>
+        </div>
+        <div className="pot-chip">
+          {t("common.pot")}
+          <br />
+          <strong>100</strong>
+        </div>
+        <div className="seat seat-bottom active-seat">
+          <span>{t("table.heroStack", { stack: 500 })}</span>
+          <CardRow cards={cards} selected={selected} locked={correct} onSelect={select} />
+          {selected.length === 2 ? (
+            <b className="card-count">{t("lesson.holeCardsCount")} ✓</b>
+          ) : null}
+        </div>
+      </div>
+      <CoachPanel exercise={exercise}>{null}</CoachPanel>
+    </>
+  );
+}
+
+export function CommunityView({ exercise }: { exercise: SpecialExercise }) {
+  const { t } = useI18n();
+  const deal = exercise.deal!;
+  const substep = useCourseStore((state) => state.substep);
+  const selected = useCourseStore((state) => state.selectedIds);
+  const correct = useCourseStore((state) => state.feedback?.kind === "correct");
+  const setSubstep = useCourseStore((state) => state.setSubstep);
+  const toggle = useCourseStore((state) => state.toggleSelected);
+  const setFeedback = useCourseStore((state) => state.setFeedback);
+  const count = substep === 0 ? 0 : substep === 1 ? 3 : substep === 2 ? 4 : 5;
+  const selecting = substep >= 3;
+  const nextStreet = () => setSubstep(Math.min(3, substep + 1));
+  const select = (item: Card) => {
+    if (correct) return;
+    const next = selected.includes(item.id)
+      ? selected.filter((id) => id !== item.id)
+      : [...selected, item.id];
+    toggle(item.id);
+    if (next.length === 5)
+      setFeedback({ kind: "correct", explanation: t("lesson.communityFound") }, "认识牌桌");
+  };
+  const dealLabel =
+    substep === 0
+      ? t("lesson.deal.flop")
+      : substep === 1
+        ? t("lesson.deal.turn")
+        : t("lesson.deal.river");
+  return (
+    <>
+      <div className="poker-table scene-one-table">
+        <div className="board-zone">
+          {count > 0 ? (
+            <CardRow
+              cards={deal.board!.slice(0, count)}
+              selected={selected}
+              locked={correct}
+              onSelect={selecting ? select : undefined}
+            />
+          ) : (
+            <p className="empty-board">{t("lesson.communityPlaceholder")}</p>
+          )}
+        </div>
+        <div className="pot-chip">
+          {t("common.pot")}
+          <br />
+          <strong>100</strong>
+        </div>
+        <div className="seat seat-bottom active-seat">
+          <span>{t("table.heroStack", { stack: 500 })}</span>
+          <CardRow cards={deal.playerA!} />
+        </div>
+      </div>
+      <CoachPanel exercise={exercise}>
+        {!selecting ? (
+          <button type="button" className="button-secondary submit-answer" onClick={nextStreet}>
+            {dealLabel}
+          </button>
+        ) : (
+          <p className="selection-count">{t("lesson.selectedCount", { count: selected.length })}</p>
+        )}
+      </CoachPanel>
+    </>
+  );
+}
+
+export function TablePartsView({ exercise }: { exercise: SpecialExercise }) {
+  const { t } = useI18n();
+  const deal = exercise.deal!;
+  const selected = useCourseStore((state) => state.selectedIds);
+  const toggle = useCourseStore((state) => state.toggleSelected);
+  const setFeedback = useCourseStore((state) => state.setFeedback);
+  const complete = selected.includes("pot") && selected.includes("button");
+  const sevenCards = [...deal.playerA!, ...deal.board!].map(({ id }) => id);
+  const choose = (id: string) => {
+    if (selected.includes(id)) return;
+    const next = [...selected, id];
+    toggle(id, 2);
+    if (next.length === 2)
+      setFeedback(
+        {
+          kind: "correct",
+          explanation: t("lesson.tableParts.complete"),
+        },
+        "认识牌桌",
+      );
+  };
+  return (
+    <>
+      <div className="poker-table table-parts-table">
+        <div className="table-parts-board" aria-label={t("lesson.communityCardsCount")}>
+          <span>{t("lesson.communityCardsCount")}</span>
+          <CardRow cards={deal.board!} highlighted={complete ? sevenCards : []} />
+        </div>
+        <div className="table-parts-hole" aria-label={t("lesson.holeCardsCount")}>
+          <span>{t("lesson.holeCardsCount")}</span>
+          <CardRow cards={deal.playerA!} highlighted={complete ? sevenCards : []} />
+        </div>
+        <button
+          type="button"
+          className={`pot-chip table-part-button ${selected.includes("pot") ? "part-found" : ""}`}
+          aria-pressed={selected.includes("pot")}
+          onClick={() => choose("pot")}
+        >
+          {t("common.pot")}
+          <br />
+          <strong>100</strong>
+        </button>
+        <button
+          type="button"
+          className={`dealer-button ${selected.includes("button") ? "part-found" : ""}`}
+          aria-pressed={selected.includes("button")}
+          onClick={() => choose("button")}
+        >
+          D<br />
+          <small>Button</small>
+        </button>
+        <p className="seven-five">
+          {complete ? t("lesson.tableParts.bestFiveEquation") : t("lesson.tableParts.findFirst")}
+        </p>
+      </div>
+      <CoachPanel exercise={exercise}>
+        <p className="selection-count">{t("lesson.foundCount", { count: selected.length })}</p>
+      </CoachPanel>
+    </>
+  );
+}
+
+export function HandGroupsView({ exercise }: { exercise: SpecialExercise }) {
+  const { t } = useI18n();
+  const { handGroups } = useLocalizedContent();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const viewed = useCourseStore((state) => state.viewedIds);
+  const mark = useCourseStore((state) => state.markViewed);
+  const setFeedback = useCourseStore((state) => state.setFeedback);
+  const activeGroup = handGroups[activeIndex]!;
+  const viewedGroups = viewed.includes("0") ? viewed : ["0", ...viewed];
+  const view = (id: string, index: number) => {
+    const next = viewedGroups.includes(id) ? viewedGroups : [...viewedGroups, id];
+    setActiveIndex(index);
+    mark(id);
+    if (next.length === 3)
+      setFeedback({ kind: "correct", explanation: t("lesson.handGroups.complete") }, "认识牌型");
+  };
+  return (
+    <>
+      <div className="poker-table hand-groups-table" aria-live="polite">
+        <header className="hand-group-heading">
+          <strong>{activeGroup.label}</strong>
+          <span>
+            {t("lesson.handGroups.order", {
+              first: activeGroup.hands[0]!.rank,
+              last: activeGroup.hands.at(-1)!.rank,
+            })}
+          </span>
+        </header>
+        <div className="hand-list">
+          {activeGroup.hands.map((hand) => (
+            <article
+              key={hand.name}
+              className="hand-example"
+              aria-label={t("lesson.handGroups.handAria", {
+                rank: hand.rank,
+                name: hand.name,
+                cards: hand.cards
+                  .map(({ rank, suit }) => `${rank}${suit}`)
+                  .join(t("common.cardSeparator")),
+                rule: hand.rule,
+              })}
+            >
+              <div className="hand-example-copy">
+                <strong>
+                  <span>{hand.rank}</span>
+                  {hand.name}
+                </strong>
+                <small>{hand.rule}</small>
+              </div>
+              <CardRow cards={hand.cards} />
+            </article>
+          ))}
+        </div>
+      </div>
+      <CoachPanel exercise={exercise}>
+        <div className="group-buttons" aria-label={t("lesson.handGroups.aria")}>
+          {handGroups.map((group, index) => {
+            const viewed = viewedGroups.includes(String(index));
+            return (
+              <button
+                key={group.label}
+                type="button"
+                aria-label={`${group.label}${viewed ? t("lesson.handGroups.viewedSuffix") : ""}`}
+                aria-pressed={activeIndex === index}
+                data-viewed={viewed}
+                onClick={() => view(String(index), index)}
+              >
+                {group.label}
+              </button>
+            );
+          })}
+        </div>
+      </CoachPanel>
+    </>
+  );
+}
