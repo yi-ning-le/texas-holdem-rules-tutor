@@ -156,18 +156,28 @@ export function TablePartsView({ exercise }: { exercise: SpecialExercise }) {
   };
   return (
     <>
-      <div className="poker-table table-parts-table">
-        <div className="table-parts-board" aria-label={t("lesson.communityCardsCount")}>
-          <span>{t("lesson.communityCardsCount")}</span>
+      <div className="poker-table table-parts-table min-h-[28rem]!">
+        <div
+          className="table-parts-board top-[6%] left-1/2 grid w-[96%] justify-items-center gap-[0.35rem] [transform:translateX(-50%)] [&_.playing-card]:w-[clamp(2.55rem,11vw,5rem)]!"
+          aria-label={t("lesson.communityCardsCount")}
+        >
+          <span className="rounded-full border border-(--blue) bg-[rgba(4,12,18,0.9)] px-[0.55rem] py-[0.2rem] text-[0.7rem] font-extrabold text-white">
+            {t("lesson.communityCardsCount")}
+          </span>
           <CardRow cards={deal.board!} highlighted={complete ? sevenCards : []} />
         </div>
-        <div className="table-parts-hole" aria-label={t("lesson.holeCardsCount")}>
-          <span>{t("lesson.holeCardsCount")}</span>
+        <div
+          className="table-parts-hole bottom-[4%] left-1/2 grid w-[96%] justify-items-center gap-[0.35rem] [transform:translateX(-50%)] [&_.playing-card]:w-[clamp(2.55rem,11vw,5rem)]!"
+          aria-label={t("lesson.holeCardsCount")}
+        >
+          <span className="rounded-full border border-(--gold) bg-[rgba(4,12,18,0.9)] px-[0.55rem] py-[0.2rem] text-[0.7rem] font-extrabold text-(--gold)">
+            {t("lesson.holeCardsCount")}
+          </span>
           <CardRow cards={deal.playerA!} highlighted={complete ? sevenCards : []} />
         </div>
         <button
           type="button"
-          className={`pot-chip table-part-button ${selected.includes("pot") ? "part-found" : ""}`}
+          className={`pot-chip table-part-button top-[51%]! left-[38%]! cursor-pointer aria-pressed:[outline:3px_solid_var(--gold)] aria-pressed:outline-offset-[3px] ${selected.includes("pot") ? "part-found" : ""}`}
           aria-pressed={selected.includes("pot")}
           onClick={() => choose("pot")}
         >
@@ -177,14 +187,14 @@ export function TablePartsView({ exercise }: { exercise: SpecialExercise }) {
         </button>
         <button
           type="button"
-          className={`dealer-button ${selected.includes("button") ? "part-found" : ""}`}
+          className={`dealer-button top-[43%] right-[19%] size-16 cursor-pointer rounded-full border-4 border-[#d2cfd0] bg-[#f6f3e9] font-black! text-[#16191c] aria-pressed:[outline:3px_solid_var(--gold)] aria-pressed:outline-offset-[3px] ${selected.includes("button") ? "part-found" : ""}`}
           aria-pressed={selected.includes("button")}
           onClick={() => choose("button")}
         >
           D<br />
-          <small>Button</small>
+          <small className="block text-[0.55rem]">Button</small>
         </button>
-        <p className="seven-five">
+        <p className="seven-five top-[67%] left-1/2 w-[85%] text-center text-[0.78rem] font-extrabold text-(--gold) [transform:translateX(-50%)]">
           {complete ? t("lesson.tableParts.bestFiveEquation") : t("lesson.tableParts.findFirst")}
         </p>
       </div>
