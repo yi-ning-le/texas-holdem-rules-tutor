@@ -11,7 +11,7 @@ export function RuleHelp() {
       <button
         ref={triggerRef}
         type="button"
-        className="control-button"
+        className="control-button min-h-11 min-w-11 cursor-pointer rounded-[0.65rem] border border-transparent bg-transparent text-[#dce5ee] hover:border-[#2f4358] hover:bg-[#111a23] min-[760px]:px-[0.65rem] [&>span:first-child]:block [&>span:first-child]:text-[1rem] min-[760px]:[&>span:first-child]:inline min-[760px]:[&>span:first-child]:text-[1.15rem] [&>.control-label]:block [&>.control-label]:text-[0.62rem] [&>.control-label]:leading-none min-[760px]:[&>.control-label]:ml-[0.35rem] min-[760px]:[&>.control-label]:inline min-[760px]:[&>.control-label]:text-[0.75rem]"
         aria-label={t("help.open")}
         onClick={() => dialogRef.current?.showModal()}
       >

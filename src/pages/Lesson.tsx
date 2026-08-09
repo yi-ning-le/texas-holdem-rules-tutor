@@ -58,12 +58,15 @@ export function Lesson() {
     <main
       id="main-content"
       tabIndex={-1}
-      className={`lesson-shell ${motionDisabled ? "motion-disabled" : ""}`}
+      className={`lesson-shell min-h-screen ${motionDisabled ? "motion-disabled" : ""}`}
     >
       <LessonHeader exerciseCount={chapter.exercises.length} />
-      <div className="lesson-layout" key={`${exercise.id}-${replayNonce}`}>
+      <div
+        className="lesson-layout grid gap-2 pt-2 pr-[calc(0.5rem+env(safe-area-inset-right))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pl-[calc(0.5rem+env(safe-area-inset-left))] min-[1000px]:min-h-[calc(100vh-5rem)] min-[1000px]:p-5!"
+        key={`${exercise.id}-${replayNonce}`}
+      >
         <section
-          className="table-column"
+          className="table-column grid! min-w-0 gap-2 min-[1000px]:grid-cols-[minmax(0,1fr)_22rem] min-[1000px]:items-stretch min-[1000px]:gap-4"
           aria-label={t("lesson.tableAria", { chapter: chapterId, exercise: step + 1 })}
         >
           <ExerciseView exercise={exercise} />

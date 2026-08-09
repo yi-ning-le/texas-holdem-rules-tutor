@@ -83,18 +83,18 @@ export function GraduationGame() {
     <main
       id="main-content"
       tabIndex={-1}
-      className={`lesson-shell ${motionDisabled ? "motion-disabled" : ""}`}
+      className={`lesson-shell min-h-screen ${motionDisabled ? "motion-disabled" : ""}`}
     >
       <GameHeader
         title={t("course.graduationTitle")}
         progress={t("common.decisionProgress", { current: Math.min(step + 1, 3), total: 3 })}
       />
       <section
-        className="lesson-layout game-layout w-full"
+        className="lesson-layout game-layout grid w-full gap-2 pt-2 pr-[calc(0.5rem+env(safe-area-inset-right))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pl-[calc(0.5rem+env(safe-area-inset-left))] min-[1000px]:min-h-[calc(100vh-5rem)] min-[1000px]:p-5!"
         data-hint-level="none"
         key={`graduation-${step}-${replayNonce}`}
       >
-        <div className="table-column">
+        <div className="table-column grid! min-w-0 gap-2 min-[1000px]:grid-cols-[minmax(0,1fr)_22rem] min-[1000px]:items-stretch min-[1000px]:gap-4">
           <GameTable
             holeCards={localizedGame.holeCards}
             opponentCards={localizedGame.opponentCards}
