@@ -59,7 +59,7 @@ export function ShowdownView({ exercise }: { exercise: SpecialExercise }) {
         </div>
       </div>
       <CoachPanel exercise={exercise}>
-        <div className="answer-grid">
+        <div className="answer-grid grid grid-cols-3 gap-[0.45rem]">
           {["A", "B", "tie"].map((id) => (
             <button
               key={id}
@@ -77,8 +77,10 @@ export function ShowdownView({ exercise }: { exercise: SpecialExercise }) {
           ))}
         </div>
         {feedback ? (
-          <div className="hand-comparison">
-            <strong className="showdown-comparison">{t("lesson.showdown.comparison")}</strong>
+          <div className="hand-comparison grid gap-[0.45rem] rounded-[0.75rem] bg-[#071019] p-[0.8rem] text-[0.8rem]">
+            <strong className="showdown-comparison text-center text-(--gold)">
+              {t("lesson.showdown.comparison")}
+            </strong>
           </div>
         ) : null}
       </CoachPanel>
@@ -180,18 +182,18 @@ export function CallActionView({ exercise }: { exercise: SpecialExercise }) {
         </div>
       </div>
       <CoachPanel exercise={exercise}>
-        <div className="scenario-facts">
-          <span>
+        <div className="scenario-facts grid grid-cols-3 gap-[0.35rem]">
+          <span className="rounded-[0.6rem] bg-[#09131d] px-[0.3rem] py-[0.6rem] text-center text-[0.7rem] text-[#879caf]">
             {t("common.pot")}
-            <strong>100</strong>
+            <strong className="block text-base text-white">100</strong>
           </span>
-          <span>
+          <span className="rounded-[0.6rem] bg-[#09131d] px-[0.3rem] py-[0.6rem] text-center text-[0.7rem] text-[#879caf]">
             {t("lesson.call.opponentBet")}
-            <strong>50</strong>
+            <strong className="block text-base text-white">50</strong>
           </span>
-          <span>
+          <span className="rounded-[0.6rem] bg-[#09131d] px-[0.3rem] py-[0.6rem] text-center text-[0.7rem] text-[#879caf]">
             {t("lesson.call.remaining")}
-            <strong>500</strong>
+            <strong className="block text-base text-white">500</strong>
           </span>
         </div>
         <div className="action-buttons lesson-action-buttons static! inset-auto! w-full! grid-cols-[repeat(2,minmax(0,1fr))]! [transform:none]!">

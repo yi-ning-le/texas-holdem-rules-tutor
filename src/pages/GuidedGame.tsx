@@ -23,6 +23,15 @@ export function GuidedGame() {
     "legal-but-off-target": t("guided.feedback.offTarget"),
     illegal: t("guided.feedback.illegal"),
   } as const;
+  const feedbackClasses = {
+    correct: "feedback-correct border-[#9a7a2f] bg-[rgba(121,91,22,0.25)] [&>strong]:text-(--gold)",
+    incorrect:
+      "feedback-incorrect border-[#906d37] bg-[rgba(101,73,30,0.22)] [&>strong]:text-[#edbd6d]",
+    "legal-but-off-target":
+      "feedback-legal-but-off-target border-[#386fab] bg-[rgba(29,82,139,0.2)] [&>strong]:text-[#75b2ff]",
+    illegal:
+      "feedback-illegal border-[#a64545] bg-[rgba(113,31,31,0.25)] [&>strong]:text-[#ff8585]",
+  } as const;
   const navigate = useNavigate();
   const handIndex = useCourseStore((state) => state.guidedHand);
   const decisionIndex = useCourseStore((state) => state.guidedDecision);
@@ -91,7 +100,7 @@ export function GuidedGame() {
             winnerBest={winnerBest}
           />
           <aside
-            className="coach-panel game-coach min-[1000px]:max-h-[calc(100vh-7.5rem)] min-[1000px]:overflow-y-auto"
+            className="coach-panel game-coach flex min-w-0 flex-col gap-[0.55rem] rounded-[1rem] border border-(--line) bg-[linear-gradient(145deg,rgba(15,25,37,0.98),rgba(7,13,20,0.98))] p-3 [box-shadow:0_16px_35px_rgba(0,0,0,0.25)] min-[760px]:gap-[0.65rem] min-[760px]:p-[0.85rem] min-[1000px]:max-h-[calc(100vh-7.5rem)] min-[1000px]:gap-[0.9rem] min-[1000px]:overflow-y-auto min-[1000px]:p-6"
             aria-labelledby="guided-task-heading"
           >
             <p className="eyebrow">
@@ -103,7 +112,7 @@ export function GuidedGame() {
             >
               {decision.title}
             </h1>
-            <p className="coach-copy">{decision.fact}</p>
+            <p className="coach-copy m-0 leading-[1.5] text-[#aebdcb]">{decision.fact}</p>
             <p className="task-callout">{t("guided.goal", { goal: decision.goal })}</p>
             {hand.hintLevel === "full" ? (
               <p className="proactive-hint m-0 rounded-[0.65rem] border border-[#77632d] bg-[rgba(100,77,19,0.18)] p-[0.65rem] text-[0.8rem] leading-[1.45] text-[#f3dc93]">
@@ -144,15 +153,19 @@ export function GuidedGame() {
             ) : null}
             {feedback ? (
               <div
-                className={`feedback-box feedback-${feedback.kind}`}
+                className={`feedback-box rounded-[0.75rem] border p-[0.9rem] ${feedbackClasses[feedback.kind]}`}
                 role="status"
                 aria-live="polite"
               >
                 <strong>{feedbackLabels[feedback.kind]}</strong>
-                <p>{localize(feedback.explanation)}</p>
+                <p className="mt-[0.4rem] mb-0 text-[0.88rem] leading-[1.55] text-[#ced7df]">
+                  {localize(feedback.explanation)}
+                </p>
               </div>
             ) : (
-              <div className="feedback-placeholder">{t("guided.feedback.placeholder")}</div>
+              <div className="feedback-placeholder min-h-13 rounded-[0.75rem] border border-dashed border-[#2d4052] p-3 text-[0.85rem] text-[#718397]">
+                {t("guided.feedback.placeholder")}
+              </div>
             )}
             {showdown ? (
               <div className="showdown-summary grid gap-1 rounded-[0.7rem] border border-[#806b32] bg-[#11160f] p-[0.7rem]">

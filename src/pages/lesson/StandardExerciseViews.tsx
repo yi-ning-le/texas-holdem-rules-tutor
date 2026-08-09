@@ -146,7 +146,7 @@ export function ChoiceView({ exercise }: { exercise: ChoiceExercise }) {
         {positionChoice ? (
           <p className="selection-count">{t("lesson.positionAnswerHint")}</p>
         ) : (
-          <div className="answer-grid">
+          <div className="answer-grid grid grid-cols-3 gap-[0.45rem]">
             {exercise.options.map((option) => (
               <button
                 key={option.id}
@@ -161,12 +161,12 @@ export function ChoiceView({ exercise }: { exercise: ChoiceExercise }) {
           </div>
         )}
         {best && feedback ? (
-          <div className="hand-comparison">
-            <span>
+          <div className="hand-comparison grid gap-[0.45rem] rounded-[0.75rem] bg-[#071019] p-[0.8rem] text-[0.8rem]">
+            <span className="flex justify-between gap-2 text-[#9fb0c0]">
               <strong>A: {localize(best.A.name)}</strong>
               {best.A.cards.map(({ rank }) => rank).join("-")}
             </span>
-            <span>
+            <span className="flex justify-between gap-2 text-[#9fb0c0]">
               <strong>B: {localize(best.B.name)}</strong>
               {best.B.cards.map(({ rank }) => rank).join("-")}
             </span>

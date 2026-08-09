@@ -49,14 +49,31 @@ function FeedbackBox() {
     "legal-but-off-target": t("lesson.feedback.offTarget"),
     illegal: t("lesson.feedback.illegal"),
   } as const;
+  const feedbackClasses = {
+    correct: "feedback-correct border-[#9a7a2f] bg-[rgba(121,91,22,0.25)] [&>strong]:text-(--gold)",
+    incorrect:
+      "feedback-incorrect border-[#906d37] bg-[rgba(101,73,30,0.22)] [&>strong]:text-[#edbd6d]",
+    "legal-but-off-target":
+      "feedback-legal-but-off-target border-[#386fab] bg-[rgba(29,82,139,0.2)] [&>strong]:text-[#75b2ff]",
+    illegal:
+      "feedback-illegal border-[#a64545] bg-[rgba(113,31,31,0.25)] [&>strong]:text-[#ff8585]",
+  } as const;
   const feedback = useCourseStore((state) => state.feedback);
   return feedback ? (
-    <div className={`feedback-box feedback-${feedback.kind}`} role="status" aria-live="polite">
+    <div
+      className={`feedback-box rounded-[0.75rem] border p-[0.9rem] ${feedbackClasses[feedback.kind]}`}
+      role="status"
+      aria-live="polite"
+    >
       <strong>{answerLabels[feedback.kind]}</strong>
-      <p>{localize(feedback.explanation)}</p>
+      <p className="mt-[0.4rem] mb-0 text-[0.88rem] leading-[1.55] text-[#ced7df]">
+        {localize(feedback.explanation)}
+      </p>
     </div>
   ) : (
-    <div className="feedback-placeholder">{t("lesson.feedback.placeholder")}</div>
+    <div className="feedback-placeholder min-h-13 rounded-[0.75rem] border border-dashed border-[#2d4052] p-3 text-[0.85rem] text-[#718397]">
+      {t("lesson.feedback.placeholder")}
+    </div>
   );
 }
 
@@ -69,12 +86,17 @@ export function CoachPanel({ exercise, children }: { exercise: Exercise; childre
   const advance = useCourseStore((state) => state.advanceExercise);
   const chapter = chapters[useCourseStore((state) => state.currentChapter) - 1]!;
   return (
-    <aside className="coach-panel" aria-labelledby="task-heading">
+    <aside
+      className="coach-panel flex min-w-0 flex-col gap-[0.55rem] rounded-[1rem] border border-(--line) bg-[linear-gradient(145deg,rgba(15,25,37,0.98),rgba(7,13,20,0.98))] p-3 [box-shadow:0_16px_35px_rgba(0,0,0,0.25)] min-[760px]:gap-[0.65rem] min-[760px]:p-[0.85rem] min-[1000px]:gap-[0.9rem] min-[1000px]:p-6"
+      aria-labelledby="task-heading"
+    >
       <p className="eyebrow">
         {t("lesson.currentTask", { current: step + 1, total: chapter.exercises.length })}
       </p>
-      <h1 id="task-heading">{exercise.title}</h1>
-      <p className="coach-copy">{exercise.explanation}</p>
+      <h1 id="task-heading" className="mt-[-0.3rem] mb-0 text-[clamp(1.35rem,6vw,2rem)]">
+        {exercise.title}
+      </h1>
+      <p className="coach-copy m-0 leading-[1.5] text-[#aebdcb]">{exercise.explanation}</p>
       <p className="task-callout">{exercise.task}</p>
       {children}
       <FeedbackBox />
