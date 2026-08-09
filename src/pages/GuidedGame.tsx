@@ -1,0 +1,171 @@
+import { Navigate, useNavigate } from "@tanstack/react-router";
+import { GameHeader } from "../components/GameHeader";
+import { GameTable } from "../components/GameTable";
+import { guidedHands as sourceGuidedHands, guidedShowdown } from "../domain/games";
+import { useCourseStore } from "../store/courseStore";
+import type { PokerAction } from "../domain/actions";
+import { useI18n } from "../i18n";
+import { useLocalizedGames } from "../i18n/content";
+
+export function GuidedGame() {
+  const { t, localize } = useI18n();
+  const { guidedHands } = useLocalizedGames();
+  const actionLabels: Record<PokerAction, string> = {
+    fold: t("action.fold"),
+    check: t("action.check"),
+    call: t("action.call"),
+    raise: t("action.raise"),
+    "all-in": t("action.all-in"),
+  };
+  const feedbackLabels = {
+    correct: t("guided.feedback.correct"),
+    incorrect: t("guided.feedback.incorrect"),
+    "legal-but-off-target": t("guided.feedback.offTarget"),
+    illegal: t("guided.feedback.illegal"),
+  } as const;
+  const navigate = useNavigate();
+  const handIndex = useCourseStore((state) => state.guidedHand);
+  const decisionIndex = useCourseStore((state) => state.guidedDecision);
+  const selectedAction = useCourseStore((state) => state.guidedSelectedAction);
+  const feedback = useCourseStore((state) => state.guidedFeedback);
+  const ready = useCourseStore((state) => state.guidedReady);
+  const helpShown = useCourseStore((state) => state.guidedHelpShown);
+  const motionDisabled = useCourseStore((state) => state.motionDisabled);
+  const replayNonce = useCourseStore((state) => state.replayNonce);
+  const takeAction = useCourseStore((state) => state.takeGuidedAction);
+  const advance = useCourseStore((state) => state.advanceGuided);
+  const showHelp = useCourseStore((state) => state.showGuidedHelp);
+
+  if (handIndex >= sourceGuidedHands.length)
+    return <Navigate to="/chapter/$chapterId/summary" params={{ chapterId: "8" }} replace />;
+  const hand = guidedHands[handIndex]!;
+  const decision = hand.decisions[decisionIndex]!;
+  const finalDecision = decisionIndex === hand.decisions.length - 1;
+  const finalHand = handIndex === sourceGuidedHands.length - 1;
+  const showdown = handIndex === 2 && ready ? guidedShowdown(2) : null;
+  const winner = showdown?.result === 1 ? "hero" : showdown?.result === -1 ? "opponent" : undefined;
+  const winnerBest =
+    showdown?.result === 1
+      ? showdown.hero.cards.map(({ id }) => id)
+      : showdown?.result === -1
+        ? showdown.opponent.cards.map(({ id }) => id)
+        : [];
+  const pot = ready ? (feedback?.nextPot ?? decision.snapshot.pot) : decision.snapshot.pot;
+  const heroStack = ready
+    ? (feedback?.nextStack ?? decision.snapshot.heroStack)
+    : decision.snapshot.heroStack;
+
+  const continueGame = () => {
+    advance();
+    if (finalHand && finalDecision)
+      navigate({ to: "/chapter/$chapterId/summary", params: { chapterId: "8" } });
+  };
+
+  return (
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className={`lesson-shell ${motionDisabled ? "motion-disabled" : ""}`}
+    >
+      <GameHeader
+        title={t("guided.header")}
+        progress={t("common.handProgress", { current: handIndex + 1, total: 3 })}
+      />
+      <section
+        className="lesson-layout game-layout"
+        data-hint-level={hand.hintLevel}
+        key={`${hand.id}-${decision.id}-${replayNonce}`}
+      >
+        <div className="table-column">
+          <GameTable
+            holeCards={hand.holeCards}
+            opponentCards={hand.opponentCards}
+            board={hand.board}
+            boardCount={ready && finalDecision ? hand.board.length : decision.snapshot.boardCount}
+            pot={pot}
+            heroStack={heroStack}
+            opponentStack={decision.snapshot.opponentStack}
+            actor={ready ? t("common.completeStep") : decision.snapshot.actor}
+            revealOpponent={showdown !== null}
+            winner={winner}
+            winnerBest={winnerBest}
+          />
+          <aside className="coach-panel game-coach" aria-labelledby="guided-task-heading">
+            <p className="eyebrow">
+              {hand.title} · {decision.snapshot.street}
+            </p>
+            <h1 id="guided-task-heading">{decision.title}</h1>
+            <p className="coach-copy">{decision.fact}</p>
+            <p className="task-callout">{t("guided.goal", { goal: decision.goal })}</p>
+            {hand.hintLevel === "full" ? (
+              <p className="proactive-hint">
+                {t("guided.fullHint", { action: actionLabels[decision.expected] })}
+              </p>
+            ) : hand.hintLevel === "reduced" ? (
+              <p className="proactive-hint">{t("guided.reducedHint")}</p>
+            ) : null}
+            <div className="action-buttons game-actions" aria-label={t("lesson.actionAria")}>
+              {(Object.keys(actionLabels) as PokerAction[]).map((action) => (
+                <button
+                  key={action}
+                  type="button"
+                  aria-pressed={selectedAction === action}
+                  disabled={ready}
+                  onClick={() => takeAction(action)}
+                >
+                  {actionLabels[action]}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="button-secondary help-request" onClick={showHelp}>
+              {t("common.help")}
+            </button>
+            {helpShown ? <p className="requested-help">{hand.help}</p> : null}
+            {feedback ? (
+              <div
+                className={`feedback-box feedback-${feedback.kind}`}
+                role="status"
+                aria-live="polite"
+              >
+                <strong>{feedbackLabels[feedback.kind]}</strong>
+                <p>{localize(feedback.explanation)}</p>
+              </div>
+            ) : (
+              <div className="feedback-placeholder">{t("guided.feedback.placeholder")}</div>
+            )}
+            {showdown ? (
+              <div className="showdown-summary">
+                <strong>{t("guided.showdownWin")}</strong>
+                <span>
+                  {t("guided.heroBest", {
+                    cards: showdown.hero.cards.map(({ id }) => id).join(" "),
+                    hand: localize(showdown.hero.name),
+                  })}
+                </span>
+                <span>
+                  {t("guided.opponentBest", {
+                    cards: showdown.opponent.cards.map(({ id }) => id).join(" "),
+                    hand: localize(showdown.opponent.name),
+                  })}
+                </span>
+                <p>{hand.result}</p>
+              </div>
+            ) : null}
+            <button
+              type="button"
+              className="button-primary game-next"
+              disabled={!ready}
+              onClick={continueGame}
+            >
+              {finalHand && finalDecision
+                ? t("guided.complete")
+                : finalDecision
+                  ? t("guided.nextHand")
+                  : t("guided.continueHand")}
+            </button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
