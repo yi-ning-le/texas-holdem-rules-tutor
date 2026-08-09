@@ -150,12 +150,12 @@ export function DealTable({
       className={`poker-table generic-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px] ${deal?.playerB ? "has-two-players" : ""} ${className}`}
     >
       {deal?.playerA ? (
-        <div className="showdown-player player-top">
+        <div className="showdown-player player-top top-[3%] left-1/2 grid justify-items-center gap-[0.4rem] [transform:translateX(-50%)] [&>span]:rounded-[999px] [&>span]:border [&>span]:border-(--blue) [&>span]:bg-[rgba(4,12,18,0.86)] [&>span]:px-[0.7rem] [&>span]:py-1 [&>span]:font-bold [&>span]:text-white [&>strong]:text-[0.72rem] [&>strong]:text-[#d8e5df]">
           <span>{t("common.playerA")}</span>
           <CardRow cards={deal.playerA} highlighted={highlighted} />
         </div>
       ) : null}
-      <div className="board-zone">
+      <div className="board-zone top-[36%] left-1/2 w-[95%] [transform:translate(-50%,-50%)] top-[40%]!">
         {visibleBoard.length > 0 ? (
           <CardRow
             cards={visibleBoard}
@@ -166,16 +166,21 @@ export function DealTable({
             onSelect={onCard}
           />
         ) : (
-          <p className="empty-board">{t("lesson.boardPlaceholder")}</p>
+          <p className="empty-board m-auto w-[min(90%,18rem)] rounded-[0.8rem] border border-dashed border-[rgba(120,180,157,0.5)] p-[1.4rem_1rem] text-center text-[#8bb3a5]">
+            {t("lesson.boardPlaceholder")}
+          </p>
         )}
       </div>
-      <div className="pot-chip" aria-label={t("lesson.tableParts.potAria")}>
+      <div
+        className={`pot-chip top-[60%] left-1/2 grid size-[4.1rem] place-items-center [border-radius:50%] border-[7px] border-dashed border-[#f4e7d8] bg-[#a53a36] text-center text-[0.62rem] leading-[1.05] text-white [box-shadow:0_7px_0_#51201e,0_12px_18px_#001b14] [transform:translate(-50%,-50%)] top-[66%]! [&>strong]:text-[1rem] ${deal?.playerB ? "hidden! min-[760px]:grid!" : ""}`}
+        aria-label={t("lesson.tableParts.potAria")}
+      >
         {t("common.pot")}
         <br />
         <strong>100</strong>
       </div>
       {deal?.playerB ? (
-        <div className="showdown-player player-bottom">
+        <div className="showdown-player player-bottom bottom-[2%] left-1/2 grid justify-items-center gap-[0.4rem] [transform:translateX(-50%)] [&>span]:rounded-[999px] [&>span]:border [&>span]:border-(--blue) [&>span]:bg-[rgba(4,12,18,0.86)] [&>span]:px-[0.7rem] [&>span]:py-1 [&>span]:font-bold [&>span]:text-white [&>strong]:text-[0.72rem] [&>strong]:text-[#d8e5df]">
           <span>{t("common.playerB")}</span>
           <CardRow cards={deal.playerB} highlighted={highlighted} />
         </div>

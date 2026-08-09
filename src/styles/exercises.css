@@ -1,9 +1,0 @@
-.generic-table .board-zone {
-  top: 40%;
-}
-.generic-table .pot-chip {
-  top: 66%;
-}
-.generic-table.has-two-players .pot-chip {
-  display: none;
-}

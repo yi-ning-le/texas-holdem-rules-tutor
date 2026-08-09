@@ -82,7 +82,9 @@ export function GameTable({
         {boardCount > 0 ? (
           <CardRow cards={board.slice(0, boardCount)} highlighted={highlightedBest} />
         ) : (
-          <p className="empty-board">{t("table.waitingFlop")}</p>
+          <p className="empty-board m-auto w-[min(90%,18rem)] rounded-[0.8rem] border border-dashed border-[rgba(120,180,157,0.5)] p-[1.4rem_1rem] text-center text-[#8bb3a5]">
+            {t("table.waitingFlop")}
+          </p>
         )}
       </div>
       <div

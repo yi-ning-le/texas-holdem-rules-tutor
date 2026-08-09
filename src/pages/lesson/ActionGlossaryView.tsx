@@ -47,7 +47,7 @@ export function ActionGlossaryView({ exercise }: { exercise: SpecialExercise }) 
           </strong>
         </div>
         <div
-          className="pot-chip glossary-pot top-[46%]!"
+          className="pot-chip glossary-pot top-[60%] left-1/2 grid size-[4.1rem] place-items-center [border-radius:50%] border-[7px] border-dashed border-[#f4e7d8] bg-[#a53a36] text-center text-[0.62rem] leading-[1.05] text-white [box-shadow:0_7px_0_#51201e,0_12px_18px_#001b14] [transform:translate(-50%,-50%)] top-[46%]! [&>strong]:text-[1rem]"
           aria-label={t("lesson.glossary.pot", { amount: scene?.pot ?? 100 })}
         >
           {t("common.pot")}

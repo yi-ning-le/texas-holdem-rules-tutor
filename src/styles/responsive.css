@@ -41,9 +41,6 @@
   .control-button {
     padding-inline: 0.65rem;
   }
-  .generic-table.has-two-players .pot-chip {
-    display: grid;
-  }
 }
 
 @media (min-width: 1000px) {
@@ -55,11 +52,5 @@
     grid-template-columns: minmax(0, 1fr) 22rem;
     align-items: stretch;
     gap: 1rem;
-  }
-  .scene-one-table .board-zone {
-    top: 42%;
-  }
-  .scene-one-table .pot-chip {
-    top: 62%;
   }
 }

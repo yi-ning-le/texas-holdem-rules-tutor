@@ -31,22 +31,22 @@ export function ShowdownView({ exercise }: { exercise: SpecialExercise }) {
     <>
       <div className="poker-table showdown-table relative min-h-[23rem] overflow-hidden border-[12px] border-transparent [border-radius:42%/15%] [background:radial-gradient(circle_at_45%_35%,rgba(25,138,96,0.32),transparent_42%),linear-gradient(#07513d,#043c2e)_padding-box,linear-gradient(145deg,#6b432b,#27160e_45%,#795038_60%,#23130d)_border-box] [box-shadow:inset_0_0_38px_rgba(0,0,0,0.65),0_20px_45px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-[9px] after:z-0 after:rounded-[inherit] after:border after:border-dashed after:border-[rgba(219,180,102,0.3)] after:content-[''] [&>*]:absolute [&>*]:z-[1] min-[760px]:min-h-[34rem] min-[1000px]:min-h-[calc(100vh-7.5rem)] min-[1000px]:border-[18px] [&_.card-selected]:[animation:showdown-winner-card_250ms_ease_both]! [&_.card-selected]:[animation-delay:0ms]! motion-reduce:[&_.card-selected]:[animation-duration:1ms]! [.motion-disabled_&_.card-selected]:[animation-duration:1ms]! [&_.playing-card]:w-[clamp(2.85rem,13vw,6.5rem)]!">
         <div
-          className={`showdown-player player-top ${compared ? "winner-seat [&>span]:border-(--gold)! [&>span]:[box-shadow:0_0_20px_rgba(242,206,100,0.5)]" : ""}`}
+          className={`showdown-player player-top top-[3%] left-1/2 grid justify-items-center gap-[0.4rem] [transform:translateX(-50%)] [&>span]:rounded-[999px] [&>span]:border [&>span]:border-(--blue) [&>span]:bg-[rgba(4,12,18,0.86)] [&>span]:px-[0.7rem] [&>span]:py-1 [&>span]:font-bold [&>span]:text-white [&>strong]:text-[0.72rem] [&>strong]:text-[#d8e5df] ${compared ? "winner-seat [&>span]:border-(--gold)! [&>span]:[box-shadow:0_0_20px_rgba(242,206,100,0.5)]" : ""}`}
           data-player="A"
         >
           <span>{compared ? t("lesson.showdown.winnerA") : t("common.playerA")}</span>
           <CardRow cards={deal.playerA!} highlighted={compared ? bestAIds : []} />
         </div>
-        <div className="board-zone top-[42%]!">
+        <div className="board-zone top-[36%] left-1/2 w-[95%] [transform:translate(-50%,-50%)] top-[42%]!">
           <CardRow cards={deal.board!} highlighted={compared ? bestAIds : []} />
         </div>
-        <div className="pot-chip top-[64%]! left-[16%]! min-[760px]:top-[62%]! min-[760px]:left-1/2!">
+        <div className="pot-chip top-[60%] left-1/2 grid size-[4.1rem] place-items-center [border-radius:50%] border-[7px] border-dashed border-[#f4e7d8] bg-[#a53a36] text-center text-[0.62rem] leading-[1.05] text-white [box-shadow:0_7px_0_#51201e,0_12px_18px_#001b14] [transform:translate(-50%,-50%)] top-[64%]! left-[16%]! min-[760px]:top-[62%]! min-[760px]:left-1/2! [&>strong]:text-[1rem]">
           {t("common.pot")}
           <br />
           <strong>200</strong>
         </div>
         <div
-          className={`showdown-player player-bottom ${compared ? "showdown-nonwinner opacity-[0.78] [&>span]:border-[#4f6171]! [&>span]:text-[#b7c0c7]!" : ""}`}
+          className={`showdown-player player-bottom bottom-[2%] left-1/2 grid justify-items-center gap-[0.4rem] [transform:translateX(-50%)] [&>span]:rounded-[999px] [&>span]:border [&>span]:border-(--blue) [&>span]:bg-[rgba(4,12,18,0.86)] [&>span]:px-[0.7rem] [&>span]:py-1 [&>span]:font-bold [&>span]:text-white [&>strong]:text-[0.72rem] [&>strong]:text-[#d8e5df] ${compared ? "showdown-nonwinner opacity-[0.78] [&>span]:border-[#4f6171]! [&>span]:text-[#b7c0c7]!" : ""}`}
           data-player="B"
         >
           <span>{t("common.playerB")}</span>
@@ -163,7 +163,7 @@ export function CallActionView({ exercise }: { exercise: SpecialExercise }) {
           </strong>
         </div>
         <div
-          className={`pot-chip action-pot top-[42%]! ${correct ? "pot-grown bg-[#b68b2b]! [box-shadow:0_7px_0_#75591d,0_0_30px_rgba(242,206,100,0.7)]!" : ""}`}
+          className={`pot-chip action-pot top-[60%] left-1/2 grid size-[4.1rem] place-items-center [border-radius:50%] border-[7px] border-dashed border-[#f4e7d8] bg-[#a53a36] text-center text-[0.62rem] leading-[1.05] text-white [box-shadow:0_7px_0_#51201e,0_12px_18px_#001b14] [transform:translate(-50%,-50%)] top-[42%]! [&>strong]:text-[1rem] ${correct ? "pot-grown bg-[#b68b2b]! [box-shadow:0_7px_0_#75591d,0_0_30px_rgba(242,206,100,0.7)]!" : ""}`}
         >
           {t("common.pot")}
           <br />
